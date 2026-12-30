@@ -9,6 +9,7 @@ import { SameSecondTv } from './same-second/tv.tsx';
 import { KabaddiTv } from './kabaddi/tv.tsx';
 import { RajuRaniTv } from './raju-rani/tv.tsx';
 import { BackseatDriverTv } from './backseat-driver/tv.tsx';
+import { PodupuKathaluTv } from './podupu-kathalu/tv.tsx';
 
 export const tvScreens: Record<string, TvScreen> = {
   'straight-face': StraightFaceTv,
@@ -21,4 +22,5 @@ export const tvScreens: Record<string, TvScreen> = {
   kabaddi: KabaddiTv,
   'raju-rani': RajuRaniTv,
   'backseat-driver': BackseatDriverTv,
+  'podupu-kathalu': PodupuKathaluTv,
 };

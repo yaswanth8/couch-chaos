@@ -9,6 +9,7 @@ import { sameSecond } from './same-second/server.ts';
 import { kabaddi } from './kabaddi/server.ts';
 import { rajuRani } from './raju-rani/server.ts';
 import { backseatDriver } from './backseat-driver/server.ts';
+import { podupuKathalu } from './podupu-kathalu/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
@@ -21,4 +22,5 @@ export const games: GameModule[] = [
   kabaddi,
   rajuRani,
   backseatDriver,
+  podupuKathalu,
 ];
