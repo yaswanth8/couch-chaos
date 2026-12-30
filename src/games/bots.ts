@@ -7,6 +7,7 @@ import { blindBiddersBot } from './blind-bidders/bot.ts';
 import { nightShiftBot } from './night-shift/bot.ts';
 import { sameSecondBot } from './same-second/bot.ts';
 import { kabaddiBot } from './kabaddi/bot.ts';
+import { rajuRaniBot } from './raju-rani/bot.ts';
 
 export const bots: Record<string, Bot> = {
   'straight-face': straightFaceBot,
@@ -17,4 +18,5 @@ export const bots: Record<string, Bot> = {
   'night-shift': nightShiftBot,
   'same-second': sameSecondBot,
   kabaddi: kabaddiBot,
+  'raju-rani': rajuRaniBot,
 };

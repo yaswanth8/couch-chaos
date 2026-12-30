@@ -7,6 +7,7 @@ import { blindBidders } from './blind-bidders/server.ts';
 import { nightShift } from './night-shift/server.ts';
 import { sameSecond } from './same-second/server.ts';
 import { kabaddi } from './kabaddi/server.ts';
+import { rajuRani } from './raju-rani/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
@@ -17,4 +18,5 @@ export const games: GameModule[] = [
   nightShift,
   sameSecond,
   kabaddi,
+  rajuRani,
 ];
