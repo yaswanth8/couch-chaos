@@ -130,7 +130,7 @@ function draw(s: Scene, t: number, line: string) {
           <ellipse cx="260" cy="315" rx={26 + n * 9} ry={8 + n * 11} fill={INK} />
           <circle cx="260" cy="238" r={nose} fill={RED} />
           {['ah', 'aah', 'aaah', 'CHOO'].map((w, i) => (
-            <g key={w} opacity={i < n ? 1 : .55}>
+            <g key={w}>
               <rect x={470 + (i % 2) * 250} y={70 + (i >> 1) * 150} width="225" height="125" rx="36" fill={i < n ? YELLOW : PAPER} />
               {big(w, 582 + (i % 2) * 250, 134 + (i >> 1) * 150, i === 3 ? 68 : 56)}
             </g>

@@ -8,7 +8,7 @@
 .ss-big { font-family: Bagel, Familjen, sans-serif; }
 .ss-stage > .ss-tap { font-size: 4.4rem; }
 .ss-quiet { font-size: 1.9rem; font-weight: 700; line-height: 2.4rem; margin-top: auto; }
-.ss-lyrics { position: absolute; inset: 0; padding: 0 5rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem .9rem; font-family: Bagel, sans-serif; font-size: 4.6rem; line-height: 1.1; color: #0d3b36; }
+.ss-lyrics { position: absolute; inset: 0; padding: 0 5rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem .9rem; font-family: Bagel, sans-serif; font-size: 4.2rem; line-height: 1.1; color: #0d3b36; }
 .ss-lyrics span { padding: 0 .8rem; border-radius: 1rem; }
 .ss-lyrics .last { box-shadow: inset 0 -.55rem #d92d56; }
 .ss-lyrics .now { background: #0d3b36; color: #fffaf0; }
@@ -22,7 +22,7 @@
 .ss-stalk path { fill: none; stroke: var(--fg); stroke-width: .3; stroke-linejoin: round; }
 .ss-stalk circle { fill: var(--fg); }
 .ss-middle { stroke: #b41c43; stroke-width: 1; stroke-linecap: round; animation: ss-in .2s 2.6s both; }
-.ss-really { stroke: var(--fg); stroke-width: .3; stroke-dasharray: .7 .5; animation: ss-in .2s 3.2s both; }
+.ss-really { stroke: var(--fg); stroke-width: .35; fill: none; stroke-linecap: round; animation: ss-in .2s 3.2s both; }
 .ss-tapper { position: absolute; top: 0; width: 9.6rem; margin-left: -4.8rem; display: grid; justify-items: center; animation: ss-drop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
 .ss-tapper em { font-style: normal; font-family: Bagel, sans-serif; font-size: 2.6rem; line-height: 1.2; animation: ss-in .25s 2.9s both; }
 .ss-tapper .cushion-name { font-size: 1.35rem; }
