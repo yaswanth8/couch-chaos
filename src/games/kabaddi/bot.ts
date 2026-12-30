@@ -16,6 +16,6 @@ export const kabaddiBot: Bot = (me, _tv, rng) => {
   if (v.phase !== 'raid' || rng() < 0.15) return [];
   // Most defenders go with a word of the chant that everyone can hear.
   const word = 4 + (v.raid * 3) % 6;
-  const after = rng() < 0.6 ? word * wordMs(v.breath) + 150 + rng() * 400 : 1700 + rng() * 6500;
+  const after = rng() < 0.6 ? word * wordMs(v.breath) + 150 + rng() * 400 : 2800 + rng() * 6500;
   return [{ a: { k: 'tackle' }, after }];
 };

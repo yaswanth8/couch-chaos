@@ -11,8 +11,8 @@ export interface KabaddiOutcome {
   /** What the raider took home. */
   gained: number;
   stop: number;
-  /** When the breath would have run out. Shown only now. */
-  limit: number;
+  /** A rough idea of how much breath was left. The exact limit is never sent. */
+  air: 'plenty' | 'some' | 'none';
   grabs: { id: string; ms: number; hit: boolean; gained: number }[];
 }
 
@@ -50,7 +50,7 @@ export const kabaddi: GameModule = {
   howTo: [
     'Raider: hold the button. The pot grows faster the longer you stay. Let go to run home with it.',
     'Stay too long and your breath runs out. Then you lose the pot.',
-    'Defenders: one tackle each. Tackle together to split the pot. A lone tackle slips off and feeds it.',
+    'Defenders: one tackle each. Tackle together to split the pot. Too few, and they slip off and feed it.',
   ],
   minutes: 5,
   create: (ctx) => new Kabaddi(ctx),
@@ -81,12 +81,15 @@ class Kabaddi implements Game {
 
   start() { this.nextRaid(); }
 
+  private anyone() { return this.ctx.players().some((p) => this.ctx.present(p)); }
   private defenders() { return this.ctx.players().filter((p) => p !== this.raider); }
   private readRule() { this.rule = tackleRule(this.defenders().filter((p) => this.ctx.present(p)).length); }
 
   private nextRaid() {
     const here = this.queue.findIndex((p) => this.ctx.connected(p));
-    const i = here >= 0 ? here : this.queue.findIndex((p) => this.ctx.present(p));
+    let i = here >= 0 ? here : this.queue.findIndex((p) => this.ctx.present(p));
+    // With the whole room gone, keep the turns until it pauses. Otherwise the game would run itself out.
+    if (i < 0 && !this.anyone() && this.queue.length) i = 0;
     if (i < 0) { this.nextLap(); return; }
     // Someone who is away keeps their place and raids later in the round.
     [this.raider] = this.queue.splice(i, 1);
@@ -99,18 +102,18 @@ class Kabaddi implements Game {
     this.outcome = null;
     this.clear();
     this.readRule();
-    this.ctx.phase('set', 4500, () => this.ready());
+    this.ctx.phase('set', 4200, () => this.ready());
   }
 
   private nextLap() {
     const players = this.ctx.players();
-    this.laps = Math.max(this.lap, players.length <= 4 ? 3 : 2);
-    if (this.lap >= this.laps || !players.length) { this.ctx.end(); return; }
+    if ((this.lap && this.lap >= this.laps) || !players.length) { this.ctx.end(); return; }
     this.lap++;
+    // Someone joining can shorten the game, but never past a round that has begun or before the double one.
+    this.laps = Math.max(this.lap, players.length <= 4 ? 3 : 2);
     this.queue = shuffle(this.ctx.rng, players);
     if (this.queue[0] === this.raider) this.queue.push(this.queue.shift()!);
-    if (this.queue.some((p) => this.ctx.present(p))) this.nextRaid();
-    else this.ctx.end();
+    this.nextRaid();
   }
 
   private clear() {
@@ -123,8 +126,11 @@ class Kabaddi implements Game {
 
   private ready() {
     this.clear();
-    this.ctx.phase('ready', 6000, () => this.finish({ how: 'skipped', pot: 0, gained: 0, stop: 0, limit: 0, grabs: [] }));
+    this.ctx.phase('ready', 6000, () => this.finish({ how: 'skipped', pot: 0, gained: 0, stop: 0, air: 'plenty', grabs: [] }));
+    this.skipIfGone();
   }
+
+  private skipIfGone() { if (!this.ctx.present(this.raider) && this.anyone()) this.ctx.hurry(0); }
 
   private begin() {
     this.readRule();
@@ -192,7 +198,8 @@ class Kabaddi implements Game {
     const pot = (worth(this.breath, v.stop) + SLIP * v.slips.length) * times;
     const share = Math.round(pot / Math.max(1, v.tacklers.length)) + CATCH * times;
     this.finish({
-      how: v.outcome, pot, stop: v.stop, limit: this.limit,
+      how: v.outcome, pot, stop: v.stop,
+      air: v.outcome === 'burst' || v.stop > this.limit * 0.88 ? 'none' : v.stop > this.limit * 0.6 ? 'some' : 'plenty',
       gained: v.outcome === 'safe' ? this.ctx.score(this.raider, pot) : 0,
       grabs: this.grabs.filter((g) => g.ms <= Math.max(v.stop, hit?.at ?? 0)).sort((a, b) => a.ms - b.ms).map((g) => {
         const caught = v.tacklers.includes(g.id);
@@ -208,7 +215,7 @@ class Kabaddi implements Game {
 
   onPresence() {
     const phase = this.ctx.phaseName();
-    if (phase === 'ready' && !this.ctx.present(this.raider)) { this.ctx.hurry(0); return; }
+    if (phase === 'ready') { this.skipIfGone(); return; }
     // A held button can't outlive its phone. Once the raid has stopped, dropping out changes nothing.
     if (phase === 'raid' && this.released === null && this.stop === null && !this.ctx.connected(this.raider)) {
       this.released = this.lastStill;
@@ -232,7 +239,7 @@ class Kabaddi implements Game {
       role: id === null ? null : id === this.raider ? 'raider' : 'defender',
       raider: this.raider, breath: this.breath, ...this.rule,
       raid: this.raid,
-      raids: this.raid + this.queue.length + Math.max(0, (this.ctx.players().length <= 4 ? 3 : 2) - this.lap) * this.ctx.players().length,
+      raids: this.raid + this.queue.length + (this.laps - this.lap) * this.ctx.players().length,
       double: this.lap === this.laps,
       again: this.falseStarts > 0,
       strain: this.strain(),

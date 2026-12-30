@@ -9,8 +9,11 @@ export const BREATHS: Record<Breath, { name: string; line: string; pace: number;
   deep: { name: 'Deep breath', line: 'Points climb slowly. Plenty of air, probably.', pace: 0.85, limit: [7500, 14500] },
 };
 
-/** The raider crosses the middle line now, and can be tackled from here on. */
-export const CROSSING = 1500;
+/**
+ * The raider crosses the middle line now, and can be tackled from here on. Late enough that turning back
+ * just before it beats a defence that always pounces at once.
+ */
+export const CROSSING = 2600;
 /** Letting go sooner than this was a tap, not a raid. */
 export const FALSE_START = 500;
 /** The longest a raid can be on the clock. The same for every raid, so the deadline gives nothing away. */
@@ -18,7 +21,7 @@ export const RAID_MS = 15_500;
 /** What a tackle that nobody joins adds to the raider's pot. */
 export const SLIP = 10;
 /** Paid to each tackler on top of their share. */
-export const CATCH = 35;
+export const CATCH = 20;
 /** No word from a held button for this long means the phone is gone. */
 export const SILENCE = 1500;
 
