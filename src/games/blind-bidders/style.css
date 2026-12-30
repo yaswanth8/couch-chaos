@@ -1,0 +1,94 @@
+/* Blind Bidders: a sale room, with every lot on a paper tag. */
+[data-game='blind-bidders'] { --wall: #0b5563; --fg: #fffaf0; --key: #ffd43b; --on-key: #2b1230; --panel: #073e49; }
+
+.bb-mark { width: 1.6em; height: 1.6em; display: block; flex: none; }
+.bb-coin { width: 1.1em; height: 1.1em; flex: none; }
+.bb-traits { display: flex; gap: 1.4em; }
+.bb-traits li { display: flex; align-items: center; gap: .4em; font-weight: 700; }
+.bb-left { display: inline-flex; align-items: center; gap: .3em; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* --- TV --- */
+html.tv .bb-stage { gap: 1.8rem; padding-top: 2.6rem; }
+html.tv .bb-tag { position: relative; background: var(--paper); color: #0b3f4a; width: 74rem; flex: 1; min-height: 0; max-height: 27rem; padding: 2rem 4rem 2rem 11rem; border-radius: 1.4rem; clip-path: polygon(6rem 0, 100% 0, 100% 100%, 6rem 100%, 0 72%, 0 28%); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.3rem; text-align: left; animation: bb-hang .4s cubic-bezier(.3, 1.4, .5, 1); }
+html.tv .bb-tag::before { content: ''; position: absolute; left: 3.4rem; top: 50%; width: 3.4rem; height: 3.4rem; margin-top: -1.7rem; border-radius: 50%; background: var(--wall); }
+@keyframes bb-hang { from { transform: translateY(-3rem) rotate(-2deg); } }
+html.tv .bb-no { font-weight: 700; font-size: 1.8rem; }
+html.tv .bb-tag h1 { font-size: 5.4rem; }
+html.tv .bb-note { font-size: 2.3rem; line-height: 1.25; }
+html.tv .bb-tag .bb-traits { font-size: 2.4rem; }
+html.tv .bb-coming { display: flex; align-items: center; gap: 1.4rem; font-size: 1.8rem; min-height: 2.8rem; }
+html.tv .bb-room { display: flex; justify-content: center; gap: 1rem; width: 100%; }
+html.tv .bb-room li { position: relative; width: 10.6rem; display: grid; justify-items: center; gap: .3rem; }
+html.tv .bb-room .cushion-name { font-size: 1.4rem; }
+html.tv .bb-room .bb-left { font-size: 1.9rem; }
+html.tv .bb-room .tick { left: 1.2rem; top: -.4rem; }
+
+html.tv .bb-six { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; width: 100%; margin: auto 0; }
+html.tv .bb-six li { background: var(--panel); border-radius: 1.6rem; padding: 2rem 1rem 1.6rem; display: grid; justify-items: center; gap: 1rem; font-size: 2.2rem; }
+html.tv .bb-six .bb-mark { width: 7.4rem; height: 7.4rem; }
+
+html.tv .bb-reveal { display: grid; grid-template-columns: 40rem minmax(0, 1fr); align-items: center; gap: 4rem; }
+html.tv .bb-reveal .bb-tag { width: 100%; height: auto; max-height: none; clip-path: polygon(20% 0, 80% 0, 100% 5rem, 100% 100%, 0 100%, 0 5rem); padding: 8rem 3rem 3rem; animation: none; }
+html.tv .bb-reveal .bb-tag::before { left: 50%; top: 2.4rem; margin: 0 0 0 -1.7rem; }
+html.tv .bb-reveal .bb-tag h1 { font-size: 4rem; }
+html.tv .bb-reveal .bb-note { font-size: 1.9rem; }
+html.tv .bb-reveal .bb-tag .bb-traits { font-size: 2rem; }
+html.tv .bb-stamp { font-family: Bagel, sans-serif; font-weight: 400; font-size: 4.6rem; line-height: 1; color: #b41c43; border: .5rem solid; border-radius: 1rem; padding: .5rem 1.6rem .7rem; align-self: flex-end; transform: rotate(-9deg); animation: bb-stamp .3s .15s both cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes bb-stamp { from { transform: rotate(-9deg) scale(2.6); opacity: 0; } }
+html.tv .bb-reveal section { display: grid; gap: 1.2rem; text-align: left; align-content: center; }
+html.tv .bb-reveal h2 { font-size: 4.6rem; }
+html.tv .bb-tie { font-size: 1.8rem; font-weight: 700; }
+html.tv .bb-bids { display: grid; gap: .3rem; }
+html.tv .bb-bids li { display: grid; grid-template-columns: 3.9rem 10.5rem 1fr 6.4rem 6.4rem; gap: 1.1rem; align-items: center; font-size: 1.7rem; padding: .3rem 1.1rem; border-radius: 1.1rem; }
+html.tv .bb-bids strong { text-align: right; font-size: 1.9rem; }
+html.tv .bb-bids .bb-left { justify-content: flex-end; }
+html.tv .bb-bar { height: 1.8rem; border-radius: .6rem; background: var(--panel); overflow: hidden; }
+html.tv .bb-bar i { display: block; height: 100%; background: #7fc4cf; animation: bb-grow .5s both ease-out; }
+@keyframes bb-grow { from { width: 0; } }
+html.tv .bb-top { background: var(--key); color: var(--on-key); }
+html.tv .bb-top .bb-bar { background: #e0b41c; }
+html.tv .bb-top .bb-bar i { background: var(--on-key); }
+
+html.tv .bb-key { display: flex; gap: 3rem; font-size: 1.8rem; font-weight: 700; }
+html.tv .bb-key span { display: flex; align-items: center; gap: .7rem; }
+html.tv .bb-key i { width: 2rem; height: 2rem; border-radius: .5rem; }
+html.tv .bb-lots { background: var(--paper); color: #0b3f4a; }
+html.tv .bb-coins { background: var(--key); color: var(--on-key); }
+html.tv .bb-tally ol { width: 100%; display: grid; gap: .5rem; margin: auto 0; }
+html.tv .bb-tally li { display: grid; grid-template-columns: 4.600rem 12rem 1fr 6rem 8rem; gap: 1.6rem; align-items: center; text-align: left; font-size: 1.9rem; }
+html.tv .bb-tally strong { font-family: Bagel, sans-serif; font-weight: 400; font-size: 3.2rem; line-height: 1; text-align: right; }
+html.tv .bb-sum { display: flex; height: 3.4rem; border-radius: .8rem; overflow: hidden; background: var(--panel); }
+html.tv .bb-sum i { font-style: normal; font-weight: 700; display: grid; place-items: center; overflow: hidden; animation: bb-grow .9s both ease-out; }
+
+/* --- phone --- */
+html.phone .bb-name { font-family: Bagel, Familjen, sans-serif; font-size: 1.75rem; line-height: 1.05; text-align: center; text-wrap: balance; }
+html.phone .bb-bid { gap: .7rem; padding-top: .4rem; }
+html.phone .bb-worth { background: var(--panel); border-radius: 1.1rem; padding: .5rem; display: grid; gap: .3rem; }
+html.phone .bb-worth ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: .2rem; }
+html.phone .bb-worth li { display: grid; justify-items: center; font-size: .8rem; line-height: 1.2; padding: .35rem 0 .2rem; border-radius: .7rem; }
+html.phone .bb-worth li b { font-size: 1.05rem; }
+html.phone .bb-worth .bb-on { background: var(--paper); color: #0b3f4a; }
+html.phone .bb-worth p { text-align: center; }
+html.phone .bb-worth .num { font-size: 1.9rem; color: var(--key); }
+html.phone .bb-purse { display: flex; justify-content: center; gap: 1.4rem; font-size: 1.05rem; }
+html.phone .bb-purse span { display: inline-flex; align-items: center; gap: .3em; }
+html.phone .bb-control { margin: auto 0; display: grid; gap: .3rem; }
+html.phone .bb-control p { text-align: center; font-size: 1rem; min-height: 1.35em; }
+html.phone .bb-control .bb-bad { color: var(--key); font-weight: 700; }
+html.phone .bb-row { display: grid; grid-template-columns: 3.1rem 3.1rem 1fr 3.1rem 3.1rem; gap: .4rem; align-items: center; }
+html.phone .bb-row button { height: 3.1rem; border-radius: 1rem; background: var(--panel); font-weight: 700; }
+html.phone .bb-row button:disabled { opacity: .45; }
+html.phone .bb-row output { font-size: 3.2rem; text-align: center; line-height: 1; }
+html.phone .bb-next { text-align: center; font-size: 1rem; }
+html.phone .bb-bid > .timer { margin-top: 0; }
+html.phone .bb-wait { flex: 1; display: grid; align-content: center; gap: .9rem; text-align: center; }
+html.phone .bb-wait h2 { font-size: 2.6rem; }
+html.phone .bb-sold.bb-won h1 { color: var(--key); }
+html.phone .bb-taste { gap: .7rem; }
+html.phone .bb-taste ul { flex: 1; display: grid; gap: .35rem; min-height: 0; }
+html.phone .bb-taste li { background: var(--panel); border-radius: .9rem; padding: .2rem 1rem; display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; }
+html.phone .bb-taste .num { font-size: 1.6rem; }
+html.phone .bb-tally ul { display: grid; gap: .4rem; }
+html.phone .bb-tally li { background: var(--panel); border-radius: .9rem; padding: .5rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.05rem; line-height: 1.2; }
+html.phone .bb-tally li b { font-size: 1.4rem; }
+html.phone .bb-tally small { display: block; font-size: .9rem; }
