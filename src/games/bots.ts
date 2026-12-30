@@ -5,6 +5,7 @@ import { quickHandsBot } from './quick-hands/bot.ts';
 import { fenceSittersBot } from './fence-sitters/bot.ts';
 import { blindBiddersBot } from './blind-bidders/bot.ts';
 import { nightShiftBot } from './night-shift/bot.ts';
+import { sameSecondBot } from './same-second/bot.ts';
 
 export const bots: Record<string, Bot> = {
   'straight-face': straightFaceBot,
@@ -13,4 +14,5 @@ export const bots: Record<string, Bot> = {
   'fence-sitters': fenceSittersBot,
   'blind-bidders': blindBiddersBot,
   'night-shift': nightShiftBot,
+  'same-second': sameSecondBot,
 };
