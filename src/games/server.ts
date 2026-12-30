@@ -6,6 +6,7 @@ import { fenceSitters } from './fence-sitters/server.ts';
 import { blindBidders } from './blind-bidders/server.ts';
 import { nightShift } from './night-shift/server.ts';
 import { sameSecond } from './same-second/server.ts';
+import { kabaddi } from './kabaddi/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
@@ -15,4 +16,5 @@ export const games: GameModule[] = [
   blindBidders,
   nightShift,
   sameSecond,
+  kabaddi,
 ];

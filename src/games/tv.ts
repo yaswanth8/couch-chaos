@@ -6,6 +6,7 @@ import { FenceSittersTv } from './fence-sitters/tv.tsx';
 import { BlindBiddersTv } from './blind-bidders/tv.tsx';
 import { NightShiftTv } from './night-shift/tv.tsx';
 import { SameSecondTv } from './same-second/tv.tsx';
+import { KabaddiTv } from './kabaddi/tv.tsx';
 
 export const tvScreens: Record<string, TvScreen> = {
   'straight-face': StraightFaceTv,
@@ -15,4 +16,5 @@ export const tvScreens: Record<string, TvScreen> = {
   'blind-bidders': BlindBiddersTv,
   'night-shift': NightShiftTv,
   'same-second': SameSecondTv,
+  kabaddi: KabaddiTv,
 };
