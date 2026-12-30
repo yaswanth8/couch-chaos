@@ -8,6 +8,7 @@ import { nightShift } from './night-shift/server.ts';
 import { sameSecond } from './same-second/server.ts';
 import { kabaddi } from './kabaddi/server.ts';
 import { rajuRani } from './raju-rani/server.ts';
+import { backseatDriver } from './backseat-driver/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
@@ -19,4 +20,5 @@ export const games: GameModule[] = [
   sameSecond,
   kabaddi,
   rajuRani,
+  backseatDriver,
 ];

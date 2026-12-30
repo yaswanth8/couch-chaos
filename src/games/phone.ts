@@ -8,6 +8,7 @@ import { NightShiftPhone } from './night-shift/phone.tsx';
 import { SameSecondPhone } from './same-second/phone.tsx';
 import { KabaddiPhone } from './kabaddi/phone.tsx';
 import { RajuRaniPhone } from './raju-rani/phone.tsx';
+import { BackseatDriverPhone } from './backseat-driver/phone.tsx';
 
 export const phoneScreens: Record<string, PhoneScreen> = {
   'straight-face': StraightFacePhone,
@@ -19,4 +20,5 @@ export const phoneScreens: Record<string, PhoneScreen> = {
   'same-second': SameSecondPhone,
   kabaddi: KabaddiPhone,
   'raju-rani': RajuRaniPhone,
+  'backseat-driver': BackseatDriverPhone,
 };
