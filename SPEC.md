@@ -128,7 +128,7 @@ Used content is saved by id in `data/history.json`. A pick always prefers unused
 
 ## 10. Adding a game
 
-A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`, optional `content.ts`, and `bot.ts`. The registries `src/games/server.ts`, `src/games/client.tsx` and `src/games/bots.ts` each get one line. The interface is in `src/server/game.ts`. Any registered game gets the shared test suite automatically.
+A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`, optional `content.ts`, and `bot.ts`. The registries `server.ts`, `phone.ts`, `tv.ts` and `bots.ts` in `src/games/` each get one line. The interface is in `src/server/game.ts`. Any registered game gets the shared test suite automatically.
 
 ## 11. Tests
 
