@@ -1,0 +1,46 @@
+@font-face { font-family: Bagel; src: url('@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: Familjen; src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
+@font-face { font-family: Familjen; src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 400 700; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+
+/* Each game repaints the living room wall. */
+:root {
+  --plum: #452047; --ink: #2b1230; --paper: #fffaf0;
+  --wall: #f6a723; --fg: #2b1230; --key: #452047; --on-key: #fffaf0; --panel: #ffc35c;
+  --good: #16794d;
+}
+[data-game='straight-face'] { --wall: #d92d56; --fg: #fffaf0; --key: #ffd43b; --on-key: #2b1230; --panel: #b41c43; }
+[data-game='low-ink'] { --wall: #8fd0f2; --fg: #16235c; --key: #1c2a6b; --on-key: #fffaf0; --panel: #b9e2f8; }
+[data-game='quick-hands'] { --wall: #2d1236; --fg: #fffaf0; --key: #ffd43b; --on-key: #2b1230; --panel: #472353; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body, #app { height: 100%; }
+body {
+  background: var(--wall); color: var(--fg); font-family: Familjen, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.35; overflow: hidden; transition: background-color .3s;
+}
+h1, h2, .logo, .num, output { font-family: Bagel, Familjen, system-ui, sans-serif; font-weight: 400; line-height: 1.02; text-wrap: balance; }
+ul, ol { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+:focus-visible { outline: .2em solid var(--fg); outline-offset: .15em; }
+.big { background: var(--key); color: var(--on-key); font-weight: 700; border-radius: 999px; padding: .7em 1.5em; }
+.big:active { transform: translateY(2px); }
+.big:disabled { opacity: .55; }
+
+.cushion { display: inline-flex; flex-direction: column; align-items: center; width: var(--size); flex: none; }
+.cushion svg { width: 100%; display: block; }
+.cushion text { font-family: Bagel, Familjen, system-ui, sans-serif; fill: #2b1230; }
+.cushion.faded { opacity: .4; filter: grayscale(.8); }
+.cushion-name { font-weight: 700; white-space: nowrap; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(43, 18, 48, .93); color: #fffaf0; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 1.5rem; }
+.overlay .big { background: #ffd43b; color: #2b1230; }
+.banner { position: fixed; top: 0; left: 0; right: 0; z-index: 30; background: #2b1230; color: #fffaf0; text-align: center; padding: .5rem; font-weight: 700; }
+
+.timer { position: relative; overflow: hidden; border-radius: 999px; background: rgba(0, 0, 0, .2); text-align: center; }
+.timer-bar { position: absolute; inset: 0; background: var(--key); transform-origin: left; transition: transform .2s linear; }
+.timer-num { position: absolute; right: .6em; top: 50%; transform: translateY(-50%); font-weight: 700; font-variant-numeric: tabular-nums; background: var(--wall); color: var(--fg); border-radius: 999px; min-width: 2em; line-height: 1.3; }
+.timer.low .timer-num { background: var(--paper); color: #b41c43; }
+.glyph { display: block; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; animation-delay: 0s !important; transition-duration: 1ms !important; } }
