@@ -212,7 +212,7 @@ The paper-chit game. Each round phones secretly deal Raju (king), Rani (queen), 
 One raider at a time holds a button to keep the "kabaddi, kabaddi" breath going. Points climb faster the longer they hold. Letting go banks them. Defenders each get one tackle per raid: when two land close together (three with 5 or more defenders) while the raider is still in, the raider is caught, loses the lot, and the tacklers share it. A tackle alone just wastes your chance and gives the raider a bonus.
 
 - The breath also runs out at a hidden moment. The TV shows a mat, the raider and the growing breath, and warns by look, not by number.
-- Everyone raids once with 5 or more players, twice with 3 or 4. About 15 seconds a raid.
+- Everyone raids twice with 5 or more players, three times with 3 or 4, and the last round counts double. About 15 seconds a raid.
 - If the raider's phone drops, they let go at that moment and keep the points.
 - Raids are generated: breath length and pace vary.
 

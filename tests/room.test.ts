@@ -122,6 +122,15 @@ inWorld('a tap made while offline is delivered once on return', async (w) => {
   assert.equal(await sent, true);
 });
 
+inWorld('a screen that is receiving a steady stream still says it is there', async (w) => {
+  await w.add(3);
+  const before = w.tv.pongs;
+  // Something arrived just now, and the once-a-second check runs.
+  (w.tv as any).lastHeard = w.clock.now();
+  (w.tv as any).tick();
+  await until(() => w.tv.pongs > before, 'a reply to the ping');
+});
+
 inWorld('garbage from a client is ignored', async (w) => {
   await w.add(3);
   await w.startGame('quick-hands');

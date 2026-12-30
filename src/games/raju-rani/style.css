@@ -70,7 +70,7 @@ html.tv .rr-pile { display: grid; gap: 1rem; justify-items: center; font-weight:
 html.tv .rr-pile ul { display: flex; gap: .8rem; }
 html.tv .rr-pile li { background: var(--panel); border-radius: 1rem; padding: .7rem 1.2rem; display: grid; justify-items: center; line-height: 1.2; min-width: 9rem; }
 html.tv .rr-pile b { font-size: 1.7rem; } html.tv .rr-pile i { font-size: 1.5rem; } html.tv .rr-pile small { font-size: 1.2rem; font-weight: 500; }
-html.tv .rr-tells { width: 100%; display: grid; gap: 1.2rem; justify-items: center; }
+html.tv .rr-tells { width: 100%; display: grid; gap: .8rem; justify-items: center; }
 html.tv .rr-tells h2 { font-size: 3.2rem; color: var(--key); }
 html.tv .rr-tells ul { display: flex; justify-content: center; gap: 1.2rem; width: 100%; }
-html.tv .rr-tells li { flex: 1; max-width: 36rem; background: var(--panel); border-radius: 1.2rem; padding: 1.1rem 1.5rem; font-size: 1.95rem; font-weight: 600; line-height: 1.2; text-wrap: balance; display: grid; place-items: center; animation: rr-late .35s calc(.4s + var(--i) * .9s) both; }
+html.tv .rr-tells li { flex: 1; max-width: 36rem; background: var(--panel); border-radius: 1.2rem; padding: .8rem 1.5rem; font-size: 1.75rem; font-weight: 600; line-height: 1.2; text-wrap: balance; display: grid; place-items: center; animation: rr-late .35s calc(.4s + var(--i) * .9s) both; }
