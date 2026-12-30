@@ -128,7 +128,7 @@ Used content is saved by id in `data/history.json`. A pick always prefers unused
 
 ## 10. Adding a game
 
-A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`, optional `content.ts`, and `bot.ts`. The registries `server.ts`, `phone.ts`, `tv.ts` and `bots.ts` in `src/games/` each get one line. The interface is in `src/server/game.ts`. Any registered game gets the shared test suite automatically.
+See [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md). A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`, optional `content.ts`, and `bot.ts`. The registries `server.ts`, `phone.ts`, `tv.ts` and `bots.ts` in `src/games/` each get one line. The interface is in `src/server/game.ts`. Any registered game gets the shared test suite automatically.
 
 ## 11. Tests
 
@@ -144,18 +144,90 @@ A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`
 
 `npm run test:browser` plays all three games in real Chromium with a TV and 8 phone-sized pages.
 
-## 12. The next nine (list agreed, not started, waiting for the playtest)
+## 12. The other nine games
 
-| Working name | Distinct mechanic |
-|---|---|
-| Same Second | Cooperative timing: tap together without speaking |
-| Fence Sitters | Predict how the room will split, then vote |
-| Blind Bidders | Sealed-bid auction with private values |
-| Podupu Kathalu | Telugu riddles: buzz early for more points, or wait for another clue and earn less |
-| Night Shift | Memory: what changed in the room while the lights were out |
-| Raju Rani Donga Police | Hidden roles: the Police must name the Donga while everyone acts innocent |
-| Kabaddi | Push your luck: hold your breath button to raid for longer, or get caught and lose it all |
-| Backseat Driver | One sees the map, the others each control one direction |
-| Cinema Charades | Acting: mime a Telugu or Hindi movie title, guesses come in on phones |
+Agreed with Yaswanth on 2026-12-29. Each has its own mechanic. The builder may adjust numbers, not the core idea.
 
-Telugu words appear in English letters with Telugu script beside them, plus the meaning, so everyone can play. Yaswanth checks the riddles and movie titles before they ship. The Telugu font must be bundled, because the pack works offline.
+### Same Second (`same-second`): shared timing without speaking
+
+Everyone tries to tap at the same instant, in silence. Each round the TV sets up a moment and then hides it: a countdown that vanishes at 4, a ball that rolls behind a wall, a kettle that will whistle, "when it feels like 9 seconds". Your phone has one giant button.
+
+- 8 rounds. The middle tap time is the target. Points by closeness to it: up to 100. When everyone lands within half a second the whole room gets a bonus of 50.
+- The reveal is a timeline on the TV with every cushion at its moment.
+- One tap per round, the first locks. The phone shows nothing that helps.
+- Setups are generated from at least 10 different kinds, with varied timing.
+
+### Fence Sitters (`fence-sitters`): predict the split
+
+The TV asks a two-sided question, such as "Would you rather always be 10 minutes late, or 20 minutes early?". First pick your own side in secret. Then predict how many people in the room picked the left side.
+
+- 8 questions. Exact prediction 100, off by one 40. Being the only person on a side earns 50.
+- Reveal: cushions sit on either side of a fence.
+- Supply: 100 or more questions, funny and safe for family, about habits, food and small dilemmas. Some should suit an Indian American household.
+
+### Blind Bidders (`blind-bidders`): sealed-bid auction
+
+Odd lots go under the hammer, such as "a haunted pressure cooker". Each person has a private taste: every lot carries two of six traits, and your phone shows what each trait is worth to you. Everyone bids in secret from the same starting purse of 100 coins. The highest bid wins and pays.
+
+- 10 lots. Final score: 5 × value won, plus 1 per coin left. A tie goes to the tied bidder with more coins left, then to whoever bid first.
+- Going broke early is the risk, so bidding low must sometimes win. The TV shows everyone's coins and each lot's bids after it closes.
+- Late join: gets coins in proportion to the lots left.
+- Supply: 110 or more lots with a drawn or typographic look (no emoji).
+
+### Night Shift (`night-shift`): spot what changed
+
+The TV shows a small room full of drawn objects. Lights out for a moment, and when they come back something has changed: an object moved, swapped, changed colour, turned, vanished or appeared. Tap which object it was on your phone.
+
+- 8 rounds that get harder: more objects, less time, and two changes in the last rounds. Points for being right, more for speed.
+- The phone offers names and drawings of 6 objects. Objects are SVG, at least 30 kinds. Rooms are generated.
+- The change must never appear in a phone's view before the reveal.
+
+### Backseat Driver (`backseat-driver`): split control
+
+One car, one map. The navigator sees the whole map on their phone. The TV shows only the few squares around the car. Everyone else controls one or two directions only. The navigator shouts, the drivers press.
+
+- Each person navigates once with 5 or more players, twice with 3 or 4. About 40 seconds a trip on a generated grid with parcels, potholes and a way home.
+- Whoever makes the move onto a parcel gets 50. A pothole costs that driver 20. The navigator gets half of what the drivers earn, and everyone gets 40 for getting home.
+- Each move names the step it applies to, so a double tap never drives twice. If a driver's phone drops, their direction goes to someone else at once.
+- The navigator earns only from moves made while their phone is connected, and only people whose phones are present get the 40 for getting home. If the navigator drops, the TV shows the map.
+
+### Podupu Kathalu (`podupu-kathalu`): Telugu riddles
+
+A riddle appears in Telugu script, in English letters, and with its meaning. Pick from six answers. Answer on the first clue for 300, or wait: a second clue (200) and a third (100) follow. One answer only, and a wrong one is locked in.
+
+- Small phones leave out the English-letters line on long riddles. The TV always shows it.
+- 8 riddles. Nobody sees who is right until the end of each riddle.
+- Supply: 84 or more riddles. Traditional ones where known, otherwise new ones in the same style, and each is marked `traditional` or `new`. No doubtful claims of tradition. Yaswanth checks them before a party.
+
+### Raju Rani Donga Police (`raju-rani`): hidden roles
+
+The paper-chit game. Each round phones secretly deal Raju (king), Rani (queen), Police and Donga (thief), with Mantri (minister), Bhatudu (soldier) and commoners such as the cook and the gardener for bigger groups. With 3 people: Raju, Police, Donga. Police and Raju are revealed. Something royal has been stolen, and the Police must name the Donga.
+
+- Every suspect publicly claims a role on their phone. The innocent may tell the truth. The Donga has to lie.
+- The TV then gives true tells worked out from how phones behaved and where people sit, such as "The Donga claimed faster than most" or "The Donga sits next to Rani". Suspects talk. The Police accuses, and everyone else secretly bets on the Donga too.
+- Points, after the traditional chits: Raju 100, Rani 80, Mantri 60, Bhatudu 40, others 30. Police 100 if right. If wrong, the Donga takes the Police's 100. A right bet earns 30, and the Donga can bet but earns nothing for it.
+- 8 rounds (6 with 3 players). Police and Donga turns are shared evenly.
+- Supply: 84 or more thefts, such as "the royal mango pickle".
+
+### Kabaddi (`kabaddi`): push your luck
+
+One raider at a time holds a button to keep the "kabaddi, kabaddi" breath going. Points climb faster the longer they hold. Letting go banks them. Defenders each get one tackle per raid: when two land close together (three with 5 or more defenders) while the raider is still in, the raider is caught, loses the lot, and the tacklers share it. A tackle alone just wastes your chance and gives the raider a bonus.
+
+- The breath also runs out at a hidden moment. The TV shows a mat, the raider and the growing breath, and warns by look, not by number.
+- Everyone raids twice with 5 or more players, three times with 3 or 4, and the last round counts double. About 15 seconds a raid.
+- If the raider's phone drops, they let go at that moment and keep the points.
+- Raids are generated: breath length and pace vary.
+
+### Cinema Charades (`cinema-charades`): acting
+
+One person gets a Telugu or Hindi movie title on their phone and acts it out, with no words or sounds. Everyone else types, and picks the title from matches as they type, so spelling never matters.
+
+- One turn each, 75 seconds. Guessers: 100, 80, 60, then 40 by order. Actor: 40 for each correct guess, plus a bonus for speed. A turn ends when everyone has it.
+- A wrong guess costs 3 seconds of waiting.
+- Five seconds to get ready before each turn. Someone away at their turn is passed over, and acts later if they come back in time.
+- With 8 players who use the whole clock every time, a game takes up to 12 minutes. Most turns end early.
+- The TV shows the clock, the language, the number of words, and who has it. Never the title.
+- The full list of titles may be on phones. Which one is being acted must not be.
+- Supply: 130 or more real, well-known films, mostly Telugu, each with Telugu or Hindi script. With 3 or 4 players everyone acts twice.
+
+Telugu words appear in English letters with Telugu script beside them, plus the meaning, so everyone can play. The Telugu font is bundled, because the pack works offline.

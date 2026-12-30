@@ -1,9 +1,10 @@
+// First, so a game's own styles come later and win.
+import './phone.css';
 import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { MIN_PLAYERS, NAME_LIMIT, type PublicPlayer, type RoomState } from '../shared/protocol.ts';
 import { phoneScreens } from '../games/phone.ts';
 import type { Connection } from './connection.ts';
-import './phone.css';
 import { Cushion, ordinal, useConnection } from './ui.tsx';
 
 const REFUSED = {
@@ -100,7 +101,7 @@ function Lobby({ s, me, conn }: { s: RoomState; me: PublicPlayer; conn: Connecti
   return (
     <main class="lobby">
       <div class="seat">
-        <Cushion p={me} size={me.host ? '6rem' : '11rem'} faded={false} />
+        <Cushion p={me} size={me.host ? '4rem' : '11rem'} faded={false} />
         <h1>{me.name}</h1>
         <p>{me.party ? `${me.party} party points` : 'You’re on the couch.'}</p>
       </div>

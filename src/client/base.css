@@ -1,6 +1,7 @@
 @font-face { font-family: Bagel; src: url('@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2') format('woff2'); font-display: block; }
 @font-face { font-family: Familjen; src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: block; }
 @font-face { font-family: Familjen; src: url('@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 400 700; unicode-range: U+0100-02FF, U+1E00-1EFF; }
+@font-face { font-family: Telugu; src: url('@fontsource-variable/noto-sans-telugu/files/noto-sans-telugu-telugu-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: block; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+200C-200D, U+25CC; }
 
 /* Each game repaints the living room wall. */
 :root {
@@ -15,10 +16,10 @@
 * { box-sizing: border-box; margin: 0; }
 html, body, #app { height: 100%; }
 body {
-  background: var(--wall); color: var(--fg); font-family: Familjen, 'Segoe UI', system-ui, sans-serif;
+  background: var(--wall); color: var(--fg); font-family: Familjen, Telugu, 'Segoe UI', system-ui, sans-serif;
   line-height: 1.35; overflow: hidden; transition: background-color .3s;
 }
-h1, h2, .logo, .num, output { font-family: Bagel, Familjen, system-ui, sans-serif; font-weight: 400; line-height: 1.02; text-wrap: balance; }
+h1, h2, .logo, .num, output { font-family: Bagel, Familjen, Telugu, system-ui, sans-serif; font-weight: 400; line-height: 1.02; text-wrap: balance; }
 ul, ol { list-style: none; padding: 0; }
 button, input { font: inherit; color: inherit; }
 button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
@@ -30,7 +31,7 @@ button:disabled { cursor: default; }
 
 .cushion { display: inline-flex; flex-direction: column; align-items: center; width: var(--size); flex: none; }
 .cushion svg { width: 100%; display: block; }
-.cushion text { font-family: Bagel, Familjen, system-ui, sans-serif; fill: #2b1230; }
+.cushion text { font-family: Bagel, Familjen, Telugu, system-ui, sans-serif; fill: #2b1230; }
 .cushion.faded { opacity: .4; filter: grayscale(.8); }
 .cushion-name { font-weight: 700; white-space: nowrap; }
 

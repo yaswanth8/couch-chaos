@@ -6,7 +6,8 @@ import { World } from './sim.ts';
 
 const healthy = (w: World) => assert.deepEqual(w.party.room.errors, [], 'the game threw an error');
 
-for (const g of games) {
+// TEST_GAME=<id> runs one game, for quick checks while building it.
+for (const g of games.filter((x) => !process.env.TEST_GAME || x.id === process.env.TEST_GAME)) {
   const party = (name: string, fn: (w: World) => Promise<void>, seed = 7) =>
     test(`${g.name}: ${name}`, async () => {
       const w = await World.open({ seed });

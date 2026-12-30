@@ -137,7 +137,8 @@ export class Connection {
     const quiet = this.now() - this.lastHeard;
     if (quiet > 5000) { this.lost(); return; }
     if (!this.welcomed) return;
-    if (quiet > 800) this.ping();
+    // Always, even when messages are streaming in: the server only knows we are here by what we send.
+    this.ping();
     for (const p of this.pending.values()) {
       if (this.now() - p.sentAt > 1500) { p.sentAt = this.now(); this.send(p.m); }
     }

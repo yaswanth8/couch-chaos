@@ -328,6 +328,7 @@ export class Room {
       history: this.history,
       players: () => this.players.filter((p) => this.dealt.has(p.id)).map((p) => p.id),
       present: (id) => this.dealt.has(id) && this.present(id),
+      connected: (id) => this.dealt.has(id) && !!this.players.find((p) => p.id === id)?.on,
       phase: (name, ms, onEnd) => this.setPhase(name, ms, onEnd),
       phaseName: () => this.phaseName,
       hurry: (ms) => this.hurry(ms),

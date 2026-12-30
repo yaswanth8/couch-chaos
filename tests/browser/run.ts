@@ -20,6 +20,25 @@ try { playwright = require('playwright'); } catch { playwright = require(join(ex
 const out = process.argv[2] ?? 'test-output';
 const only = process.argv[3];
 mkdirSync(out, { recursive: true });
+/** Plays one phase through the real screens. `first` is true the first time a phase name comes up. */
+export interface Drive {
+  phase: string; first: boolean; view: any; tv: any; phones: any[]; round: number;
+  /** The private view of phone i. */
+  viewOf(i: number): any;
+  each(fn: (page: any, i: number) => Promise<unknown>): Promise<unknown>;
+  /** Tap if it is there. Never throws. */
+  tap(page: any, selector: string): Promise<unknown>;
+  /** Screenshot the TV and some phones. */
+  shot(label: string, phones?: number[]): Promise<void>;
+  /** Record a problem if anything important is cut off. */
+  fits(label: string): Promise<void>;
+  /** End this phase now, to keep the run short. */
+  skip(): void;
+  sleep(ms: number): Promise<unknown>;
+}
+const drivers: Record<string, ((d: Drive) => Promise<void>) | undefined> = {};
+for (const g of games) drivers[g.id] = (await import(`./games/${g.id}.ts`).catch((e) => { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e; return {}; })).default;
+
 const NAMES = ['Asha', 'Ben', 'Chloé', 'Dev', 'Esi', 'Farid', 'Grace', 'Maximiliana'];
 const problems: string[] = [];
 const party = await startParty({ games, assets: await bundleClient(), seed: 4 });
@@ -103,7 +122,16 @@ for (const g of games) {
     if (s.phase === last) { await sleep(15); continue; }
     last = s.phase;
     const first = !shots.has(s.phaseName);
-    if (g.id === 'quick-hands' && s.phaseName !== 'wave' && (s.view as any).turn > 3) {
+    const drive = drivers[g.id];
+    if (drive) {
+      await sleep(350);
+      await drive({
+        phase: s.phaseName, first, view: s.view, tv, phones, round: last, each, tap: tapIf, fits, sleep,
+        viewOf: (i) => party.room.state(room().players[i]?.id ?? '').view,
+        shot: (label, who) => shot(`${g.id}-${label}`, who),
+        skip: () => void party.room.command(null, `skip${last}`, { c: 'skip' }),
+      });
+    } else if (g.id === 'quick-hands' && s.phaseName !== 'wave' && (s.view as any).turn > 3) {
       // Three cards of each wave are enough here. The simulated phones play all of them.
       party.room.command(null, `skip${last}`, { c: 'skip' });
     } else if (g.id === 'quick-hands' && s.phaseName === 'flash') {
