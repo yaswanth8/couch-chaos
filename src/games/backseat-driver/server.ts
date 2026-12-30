@@ -44,7 +44,7 @@ export const backseatDriver: GameModule = {
   tagline: 'One map. One car. Far too many drivers.',
   howTo: [
     'One person has the map. They shout the way.',
-    'Everyone else has one direction each. Press it when it’s needed.',
+    'Everyone else steers one or two ways. Press when it’s needed.',
     'Drive onto a parcel for 50. A pothole costs you 20. Get home in time and everyone gets 40.',
   ],
   minutes: 7,

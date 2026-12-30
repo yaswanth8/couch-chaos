@@ -12,6 +12,7 @@
 .bd-tyre { stroke: #1f2a12; stroke-width: .1; stroke-linecap: round; }
 .bd-glass { fill: #1f2a12; } .bd-lamp { stroke: #ffd43b; stroke-width: .07; stroke-linecap: round; }
 .bd-trail { fill: none; stroke: #e8344e; stroke-width: .16; stroke-linejoin: round; stroke-linecap: round; opacity: .6; }
+.bd-from { fill: #fffaf0; stroke: #e8344e; stroke-width: .12; }
 .bd-car, .bd-slide { transition: transform .24s cubic-bezier(.3, .7, .4, 1); }
 .bd-turn { transition: transform .16s ease-out; }
 .bd-bump { animation: bd-bump .28s; }
@@ -57,7 +58,9 @@ html.phone .bd-row { flex: 1; min-height: 0; display: flex; gap: .8rem; }
 html.phone .bd-pad { position: relative; flex: 1; min-width: 0; background: var(--key); color: var(--on-key); border-radius: 1.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; touch-action: none; }
 html.phone .bd-pad:active { transform: scale(.97); }
 html.phone .bd-pad[aria-disabled='true'] { background: var(--panel); color: var(--fg); }
-html.phone .bd-pad .bd-arrow { width: min(38vw, 17vh); }
+html.phone .bd-pad .bd-arrow { width: min(32vw, 12vh); }
+html.phone .one .bd-arrow { width: min(58vw, 34vh); }
+html.phone .one b { font-size: 2.8rem; }
 html.phone .bd-pad b { font: 400 1.8rem/1 Bagel, sans-serif; }
 html.phone .bd-flash.hole, html.phone .bd-flash.bump { background: #e8344e; }
 html.phone .bd-flash.parcel, html.phone .bd-flash.home { background: #ff8a1f; }

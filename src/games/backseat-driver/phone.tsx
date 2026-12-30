@@ -40,7 +40,7 @@ function Pads({ v, id, waiting, act }: { v: BackseatView; id: string; waiting: b
   }, [last?.step]);
   const go = (d: Dir) => { if (!waiting) { buzz(12); void act({ k: 'go', d, step: v.step }); } };
   return (
-    <div class="bd-pads">
+    <div class={`bd-pads ${v.mine.length === 1 ? 'one' : ''}`}>
       {ROWS.map((row) => row.filter((d) => v.mine.includes(d))).filter((row) => row.length).map((row) => (
         <div key={row[0]} class="bd-row">
           {row.map((d) => (
@@ -61,7 +61,7 @@ function Pads({ v, id, waiting, act }: { v: BackseatView; id: string; waiting: b
 function Navigator({ s, v, timer }: { s: RoomState; v: BackseatView; timer: any }) {
   return (
     <main class="bd-nav">
-      <p class="bd-say">{v.phase === 'brief' ? 'Only you can see this. Plan a way home.' : 'Shout the way!'}</p>
+      <p class="bd-say">{v.phase === 'brief' ? 'Your secret map. Plan a way home.' : 'Shout the way!'}</p>
       <WholeTown m={v.map!} bump={v.last?.what === 'bump' ? v.last.step : undefined} />
       {v.phase === 'brief' ? (
         <ul class="bd-key">
@@ -89,8 +89,8 @@ function Reveal({ v, id, boss }: { v: BackseatView; id: string; boss: string }) 
   return (
     <main class="center">
       <h1>{got === undefined ? (v.result!.home ? 'Home!' : 'Out of time') : plus(got)}</h1>
-      <p>{v.result!.home ? 'Everyone made it home.' : 'The car never made it home.'}</p>
-      <p>{id === v.navigator ? 'You earn half of what your drivers made.' : `${boss} was navigating.`}</p>
+      <p>{v.result!.home ? `${id === v.navigator ? 'You' : boss} got everyone home. That’s 40 each.` : 'The car never made it home.'}</p>
+      {id === v.navigator && <p>You also earn half of what your drivers made.</p>}
     </main>
   );
 }

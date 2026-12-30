@@ -8,8 +8,11 @@ export default async (d: Drive) => {
   const nav = views().findIndex((v) => v.map);
   if (d.phase === 'brief') {
     if (trip > 2) { d.skip(); return; }
+    // See the map on the smallest phone too.
+    if (trip === 1) await d.phones[nav].setViewportSize({ width: 360, height: 640 });
+    await d.sleep(150);
     await d.fits('brief');
-    if (d.first) await d.shot('brief', [0, 3, 6]);
+    if (d.first) await d.shot('brief', [...new Set([nav, 0, 3, 6])]);
     d.skip();
     return;
   }
@@ -52,6 +55,18 @@ export default async (d: Drive) => {
     await d.fits('lost');
     await d.shot('lost', [0, 3]);
     await d.phones[nav].goto(url);
+    await d.sleep(600);
+  }
+  if (trip === 2) {
+    // Only three phones stay, so each driver looks after several directions.
+    const url = d.phones[0].url();
+    const stay = [nav, ...[0, 3, 6].filter((i) => i !== nav)].slice(0, 3);
+    const gone = d.phones.filter((_, i) => !stay.includes(i));
+    await Promise.all(gone.map((p) => p.goto('about:blank')));
+    await d.sleep(400);
+    await d.fits('covering');
+    await d.shot('covering', stay);
+    await Promise.all(gone.map((p) => p.goto(url)));
     await d.sleep(600);
   }
   for (const dir of plan('home') ?? []) await press(dir);

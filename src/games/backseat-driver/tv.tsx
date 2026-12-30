@@ -54,8 +54,9 @@ export const BackseatDriverTv: TvScreen = ({ s, conn }) => {
       <div class="side">
         <h1>{v.lost ? 'Map’s up here!' : `${boss?.name}, shout!`}</h1>
         <p class="lead bd-news">
-          {by && v.last!.what !== 'move' ? <>{by.name} {SAID[v.last!.what]}{v.last!.gained !== 0 && <b> {plus(v.last!.gained)}</b>}</>
-            : v.lost ? `${boss?.name ?? 'The navigator'}’s phone is away.` : 'Find parcels, then get home.'}
+          {v.lost ? `${boss?.name ?? 'The navigator'}’s phone is away.`
+            : by && v.last!.what !== 'move' ? <>{by.name} {SAID[v.last!.what]}{v.last!.gained !== 0 && <b> {plus(v.last!.gained)}</b>}</>
+            : 'Find parcels, then get home.'}
         </p>
         <Wheel s={s} v={v} />
         <p class="bd-parcels" aria-label={`${v.got} of ${v.parcels} parcels`}>

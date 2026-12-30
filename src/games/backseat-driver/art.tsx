@@ -55,6 +55,7 @@ export function WholeTown({ m, bump }: { m: TownMap; bump?: number }) {
       <rect class="bd-block" x="-.7" y="-.7" width={m.w + 0.4} height={m.h + 0.4} rx=".35" />
       {m.squares.map((t, i) => <Tile key={i} x={i % m.w} y={Math.floor(i / m.w)} t={t} />)}
       {m.trail && <polyline class="bd-trail" points={m.trail.map((p) => p.join()).join(' ')} />}
+      {m.trail && <circle class="bd-from" cx={m.trail[0][0]} cy={m.trail[0][1]} r=".2" />}
       <Car x={m.car[0]} y={m.car[1]} facing={m.facing} bump={bump} />
     </svg>
   );
