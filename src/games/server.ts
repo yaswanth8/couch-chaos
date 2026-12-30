@@ -10,6 +10,7 @@ import { kabaddi } from './kabaddi/server.ts';
 import { rajuRani } from './raju-rani/server.ts';
 import { backseatDriver } from './backseat-driver/server.ts';
 import { podupuKathalu } from './podupu-kathalu/server.ts';
+import { cinemaCharades } from './cinema-charades/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
@@ -23,4 +24,5 @@ export const games: GameModule[] = [
   rajuRani,
   backseatDriver,
   podupuKathalu,
+  cinemaCharades,
 ];

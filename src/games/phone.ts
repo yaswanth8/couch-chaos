@@ -10,6 +10,7 @@ import { KabaddiPhone } from './kabaddi/phone.tsx';
 import { RajuRaniPhone } from './raju-rani/phone.tsx';
 import { BackseatDriverPhone } from './backseat-driver/phone.tsx';
 import { PodupuKathaluPhone } from './podupu-kathalu/phone.tsx';
+import { CinemaCharadesPhone } from './cinema-charades/phone.tsx';
 
 export const phoneScreens: Record<string, PhoneScreen> = {
   'straight-face': StraightFacePhone,
@@ -23,4 +24,5 @@ export const phoneScreens: Record<string, PhoneScreen> = {
   'raju-rani': RajuRaniPhone,
   'backseat-driver': BackseatDriverPhone,
   'podupu-kathalu': PodupuKathaluPhone,
+  'cinema-charades': CinemaCharadesPhone,
 };

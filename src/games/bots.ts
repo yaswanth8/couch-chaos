@@ -10,6 +10,7 @@ import { kabaddiBot } from './kabaddi/bot.ts';
 import { rajuRaniBot } from './raju-rani/bot.ts';
 import { backseatDriverBot } from './backseat-driver/bot.ts';
 import { podupuKathaluBot } from './podupu-kathalu/bot.ts';
+import { cinemaCharadesBot } from './cinema-charades/bot.ts';
 
 export const bots: Record<string, Bot> = {
   'straight-face': straightFaceBot,
@@ -23,4 +24,5 @@ export const bots: Record<string, Bot> = {
   'raju-rani': rajuRaniBot,
   'backseat-driver': backseatDriverBot,
   'podupu-kathalu': podupuKathaluBot,
+  'cinema-charades': cinemaCharadesBot,
 };
