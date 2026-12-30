@@ -6,8 +6,9 @@ html.tv .ns-main { padding: 1.4rem 4rem 5rem; gap: 1.2rem; align-items: center; 
 html.tv .ns-head { width: 88rem; min-height: 6.4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 html.tv .ns-head h1 { font-size: 5rem; white-space: nowrap; }
 html.tv .ns-head .crew { flex-wrap: nowrap; gap: .9rem; }
-html.tv .ns-head .crew .cushion-name, html.tv .ns-reveal .crew .cushion-name { font-size: 1.15rem; }
-html.tv .ns-head .crew-one { min-width: 5rem; justify-content: center; }
+/* Eight names don't fit beside the title. The cushions are enough here. */
+html.tv .ns-head .cushion-name { display: none; }
+html.tv .ns-reveal .crew .cushion-name { font-size: 1.15rem; }
 html.tv .ns-room { display: block; width: 84rem; height: 42rem; border-radius: 1.2rem; flex: none; }
 html.tv .ns-night { opacity: 0; visibility: hidden; animation: ns-on .45s linear; }
 html.tv .ns-dark .ns-night { opacity: 1; visibility: visible; animation: ns-off .35s ease-in; }
@@ -20,7 +21,7 @@ html.tv .ns-eyes { transform-box: fill-box; transform-origin: center; animation:
 
 html.tv .ns-reveal { justify-content: space-between; padding-top: 3rem; text-align: center; }
 html.tv .ns-reveal h1 { font-size: 4.6rem; line-height: 1.12; }
-html.tv .ns-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; width: 96rem; }
+html.tv .ns-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; width: 92rem; }
 html.tv .ns-pair .ns-room { width: 100%; height: auto; }
 html.tv .ns-pair .ns-night { display: none; }
 html.tv .ns-pair figcaption { justify-content: center; font-weight: 700; font-size: 2.1rem; margin-top: .6rem; }
