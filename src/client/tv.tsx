@@ -1,10 +1,11 @@
+// First, so a game's own styles come later and win.
+import './tv.css';
 import { render } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { MAX_PLAYERS, MIN_PLAYERS, type RoomState } from '../shared/protocol.ts';
 import { tvScreens } from '../games/tv.ts';
 import type { Connection } from './connection.ts';
 import { muted, play, setMuted, soundReady, unlockSound } from './sound.ts';
-import './tv.css';
 import { Crew, Cushion, ordinal, plus, Timer, useConnection, who } from './ui.tsx';
 
 function App() {
