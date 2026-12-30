@@ -94,7 +94,7 @@ function Tally({ s, v }: { s: RoomState; v: BlindBiddersView }) {
           const p = who(s, r.id);
           return p && (
             <li key={r.id}>
-              <Cushion p={p} size="4.6rem" faded={false} />
+              <Cushion p={p} size="3.9rem" faded={false} />
               <b>{p.name}</b>
               <span class="bb-sum">
                 {r.worth > 0 && <i class="bb-lots" style={{ width: `${(r.worth / top) * 100}%` }}>{r.worth}</i>}
