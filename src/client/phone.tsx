@@ -101,7 +101,7 @@ function Lobby({ s, me, conn }: { s: RoomState; me: PublicPlayer; conn: Connecti
   return (
     <main class="lobby">
       <div class="seat">
-        <Cushion p={me} size={me.host ? '6rem' : '11rem'} faded={false} />
+        <Cushion p={me} size={me.host ? '4rem' : '11rem'} faded={false} />
         <h1>{me.name}</h1>
         <p>{me.party ? `${me.party} party points` : 'You’re on the couch.'}</p>
       </div>

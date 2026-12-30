@@ -189,11 +189,13 @@ One car, one map. The navigator sees the whole map on their phone. The TV shows 
 - Each person navigates once with 5 or more players, twice with 3 or 4. About 40 seconds a trip on a generated grid with parcels, potholes and a way home.
 - Whoever makes the move onto a parcel gets 50. A pothole costs that driver 20. The navigator gets half of what the drivers earn, and everyone gets 40 for getting home.
 - Each move names the step it applies to, so a double tap never drives twice. If a driver's phone drops, their direction goes to someone else at once.
+- The navigator earns only from moves made while their phone is connected, and only people whose phones are present get the 40 for getting home. If the navigator drops, the TV shows the map.
 
 ### Podupu Kathalu (`podupu-kathalu`): Telugu riddles
 
 A riddle appears in Telugu script, in English letters, and with its meaning. Pick from six answers. Answer on the first clue for 300, or wait: a second clue (200) and a third (100) follow. One answer only, and a wrong one is locked in.
 
+- Small phones leave out the English-letters line on long riddles. The TV always shows it.
 - 8 riddles. Nobody sees who is right until the end of each riddle.
 - Supply: 84 or more riddles. Traditional ones where known, otherwise new ones in the same style, and each is marked `traditional` or `new`. No doubtful claims of tradition. Yaswanth checks them before a party.
 
@@ -222,6 +224,8 @@ One person gets a Telugu or Hindi movie title on their phone and acts it out, wi
 
 - One turn each, 75 seconds. Guessers: 100, 80, 60, then 40 by order. Actor: 40 for each correct guess, plus a bonus for speed. A turn ends when everyone has it.
 - A wrong guess costs 3 seconds of waiting.
+- Five seconds to get ready before each turn. Someone away at their turn is passed over, and acts later if they come back in time.
+- With 8 players who use the whole clock every time, a game takes up to 12 minutes. Most turns end early.
 - The TV shows the clock, the language, the number of words, and who has it. Never the title.
 - The full list of titles may be on phones. Which one is being acted must not be.
 - Supply: 130 or more real, well-known films, mostly Telugu, each with Telugu or Hindi script. With 3 or 4 players everyone acts twice.

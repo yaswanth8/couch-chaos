@@ -7,6 +7,17 @@ A party game pack for one room. A laptop shows the TV screen, and 3 to 8 people 
 | **Straight Face** | Tell the room a number, true or not. Everyone calls it. | About 6 min |
 | **Low Ink** | Draw a secret thing with as little ink as you dare. Everyone guesses. | About 9 min |
 | **Quick Hands** | Slap your matching tile before your rivals do. | About 4 min |
+| **Raju Rani Donga Police** | Everyone gets a chit. The Police must find the thief. | About 9 min |
+| **Cinema Charades** | Act out a Telugu or Hindi film. No words, no sounds. | About 9 min |
+| **Kabaddi** | Hold your breath, touch who you dare, and get home. | About 5 min |
+| **Podupu Kathalu** | Telugu riddles. Answer early for more points. No Telugu needed. | About 7 min |
+| **Fence Sitters** | Pick a side, then guess how the room split. | About 5 min |
+| **Blind Bidders** | Bid in secret on boxes you only half know. | About 6 min |
+| **Night Shift** | Something in the room changed while the lights were out. | About 5 min |
+| **Same Second** | Everyone acts at the same moment, without a word. | About 5 min |
+| **Backseat Driver** | One of you has the map. The rest each steer one way. | About 7 min |
+
+The Telugu riddles and film titles are listed in [docs/review](docs/review) for a Telugu speaker to check.
 
 ## Set up the laptop (once)
 
@@ -42,6 +53,10 @@ Keep the laptop plugged in and awake. On the TV screen, Space pauses and the rig
 - **"Local network" question on the phone.** Say yes.
 
 Phones may lock mid-game. Unlock, and you are back in your seat.
+
+## Update
+
+In the `couch-chaos` folder run `git pull`, then `npm install`, then `npm start`. If you downloaded the ZIP, download it again.
 
 ## Good to know
 
