@@ -46,7 +46,7 @@ export default async function kabaddi(d: Drive) {
       await me.mouse.up();
     } else {
       // Held to the very end, with the last word of breath on the TV.
-      await d.sleep(3200);
+      await d.sleep(5600);
       await d.shot('strain', [r]); await d.fits('strain');
     }
   }

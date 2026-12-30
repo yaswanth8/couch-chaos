@@ -23,7 +23,7 @@ export function useRaidMs(s: RoomState, conn: Connection): number {
 export const potNow = (v: KabaddiView, ms: number) => (worth(v.breath, ms) + SLIP * v.slips) * (v.double ? 2 : 1);
 
 /** The chant falls apart as the air goes. */
-const WORDS = ['kabaddi', 'kabaddiii', 'ka…baddi'];
+const WORDS = ['kabaddi', 'kabaddiii', 'kab…'];
 export const STRAIN = ['Breathing easy', 'Getting tired', 'Running out of air'];
 
 /** Every word so far. A word keeps the shape it was said in. */

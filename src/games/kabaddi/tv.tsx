@@ -31,9 +31,9 @@ export const KabaddiTv: TvScreen = ({ s, conn }) => {
       </div>
       <div class="kb-mat">
         <div class="kb-home">
-          {v.phase === 'raid' ? (
-            <p class="kb-chant" aria-label="kabaddi, kabaddi">
-              {words.map((w, i) => <span key={i} style={{ fontSize: `${Math.min(8.4, 2.6 + i * 0.36)}rem` }}>{w}</span>)}
+          {v.phase === 'raid' || (o && o.how !== 'skipped') ? (
+            <p class={`kb-chant ${o ? 'spent' : ''}`} aria-label="kabaddi, kabaddi">
+              {words.map((w, i) => <span key={i} style={{ fontSize: `${Math.min(8.4, 2.8 + i * 0.42)}rem` }}>{w}</span>)}
             </p>
           ) : !o && (
             <p class="kb-brief">{v.phase === 'ready' ? (v.again ? `${name}, keep the button held down.` : `${name}, press and hold.`)
@@ -53,7 +53,7 @@ export const KabaddiTv: TvScreen = ({ s, conn }) => {
         })}
         {raider && (
           <div key={v.raid} class={`kb-who kb-runner ${where} ${o?.how ?? ''}`}>
-            <Cushion p={raider} size="12rem" named faded={o ? o.how === 'burst' : undefined} />
+            <Cushion p={raider} size="12rem" named={o?.how !== 'caught'} faded={o ? o.how === 'burst' : undefined} />
             {o?.how === 'safe' && <b class="kb-tag">{plus(o.gained)}</b>}
           </div>
         )}
@@ -89,5 +89,5 @@ function post(i: number, n: number): [number, number] {
 /** Tacklers close in around the raider. */
 function around(i: number, n: number): [number, number] {
   const a = -Math.PI / 2 + ((i + 0.5) / n) * 2 * Math.PI;
-  return [61 + 11 * Math.cos(a), 50 + 31 * Math.sin(a)];
+  return [63 + 10.5 * Math.cos(a), 50 + 34 * Math.sin(a)];
 }

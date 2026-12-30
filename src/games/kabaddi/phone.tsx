@@ -96,7 +96,7 @@ const Defender: PhoneScreen = ({ s, act, conn }) => {
         {v.stop !== null ? 'Hold on…' : v.mine === 'holding' ? 'You’ve got hold!' : v.mine === 'slipped' ? 'Slipped off' : open ? 'Tackle' : 'Not over the line yet'}
         {v.stop === null && v.mine && <small>{v.mine === 'holding' ? 'Someone help, quick' : `That fed ${name} ${v.double ? 20 : 10} points`}</small>}
       </button>
-      <p class="kb-tip">You get one tackle. Pick your moment.</p>
+      <p class="kb-tip">{v.mine ? 'That was your one tackle.' : 'You get one tackle. Pick your moment.'}</p>
     </main>
   );
 };
