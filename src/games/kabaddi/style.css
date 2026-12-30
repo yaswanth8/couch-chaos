@@ -13,7 +13,7 @@ html.phone .kb-hold {
 }
 html.phone .kb-hold.on { background: var(--paper); border-color: var(--key); }
 html.phone .kb-hold.on.strain1 { border-width: 1.4rem; }
-html.phone .kb-hold.on.strain2 { border-width: 2.2rem; }
+html.phone .kb-hold.on.strain2 { border-width: 1.9rem; }
 .kb-word { font-family: Bagel, sans-serif; line-height: 1; }
 html.phone .kb-word { font-size: 2.2rem; pointer-events: none; max-width: 5.5em; }
 html.phone .kb-hold.on .kb-word { animation: kb-puff .18s ease-out; }

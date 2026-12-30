@@ -67,7 +67,7 @@ const Raider: PhoneScreen = ({ s, act, conn }) => {
         onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onContextMenu={(e) => e.preventDefault()}
         onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down(); } }} onKeyUp={up}>
         {live && held
-          ? <span key={words.length} class="kb-word" style={{ fontSize: `${Math.min(2.9, 1.5 + words.length * 0.09)}rem` }}>{words.at(-1)}</span>
+          ? <span key={words.length} class="kb-word" style={{ fontSize: `${Math.min(2.5, 1.5 + words.length * 0.09)}rem` }}>{words.at(-1)}</span>
           : <span class="kb-word">{v.phase === 'set' ? (held ? 'Ready…' : 'Get ready') : v.phase === 'raid' ? 'Running home' : 'Press and hold'}</span>}
       </button>
       <p class="kb-tip">{v.phase === 'raid' ? 'Let go to run home with the points' : 'Hold to raid. Let go to run home.'}</p>
