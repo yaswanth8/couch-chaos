@@ -104,8 +104,11 @@ export function makeTown(rng: Rng): Town {
   }
 }
 
-/** Home, and all but one parcel, can be reached without a pothole and without passing home first. */
+/** The longest clean drive home. More than this can't be shouted in one trip with time left for parcels. */
+export const FAR_ENOUGH = 20;
+
+/** Home is a fair drive away, and all but one parcel can be reached, without a pothole and without passing home first. */
 export function clean(t: Town): boolean {
   const far = distances(t.walls, t.start, (at) => at === t.home || t.holes.has(at));
-  return far[t.home] >= 0 && [...t.parcels].filter((p) => far[p] >= 0).length >= t.parcels.size - 1;
+  return far[t.home] >= 0 && far[t.home] <= FAR_ENOUGH && [...t.parcels].filter((p) => far[p] >= 0).length >= t.parcels.size - 1;
 }

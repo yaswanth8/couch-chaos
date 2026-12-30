@@ -3,7 +3,7 @@ import { shuffle } from '../../shared/rng.ts';
 import { DIRS, H, makeTown, next, PARCELS, W, type Dir, type Town } from './town.ts';
 
 export type Square = 'road' | 'wall' | 'parcel' | 'hole' | 'home';
-export interface TownMap { w: number; h: number; squares: Square[]; car: [number, number]; trail: [number, number][] | null }
+export interface TownMap { w: number; h: number; squares: Square[]; car: [number, number]; facing: Dir; trail: [number, number][] | null }
 export interface Happened { step: number; by: string; d: Dir; what: 'move' | 'bump' | 'parcel' | 'hole' | 'home'; gained: number }
 export interface BackseatView {
   phase: 'brief' | 'drive' | 'reveal';
@@ -45,7 +45,7 @@ export const backseatDriver: GameModule = {
   howTo: [
     'One person has the map. They shout the way.',
     'Everyone else has one direction each. Press it when it’s needed.',
-    'Your press on a parcel earns 50. A pothole costs you 20. Home before the clock: 40 for everyone.',
+    'Drive onto a parcel for 50. A pothole costs you 20. Get home in time and everyone gets 40.',
   ],
   minutes: 7,
   create: (ctx) => new BackseatDriver(ctx),
@@ -121,6 +121,7 @@ class BackseatDriver implements Game {
       }
       this.trip--;
       this.nextTrip();
+      if (this.queue.includes(navigator)) this.putOff ??= navigator;
       return;
     }
     this.driven.push(navigator);
@@ -134,7 +135,7 @@ class BackseatDriver implements Game {
         if (this.ctx.present(p) && (p === this.navigator || this.drives(p))) this.pay(p, HOME);
       }
     }
-    if (this.ctx.players().includes(this.navigator)) this.pay(this.navigator, Math.max(0, this.helped / 2));
+    if (this.ctx.players().includes(this.navigator)) this.pay(this.navigator, Math.max(0, Math.round(this.helped / 2)));
     this.ctx.phase('reveal', REVEAL_MS, () => this.nextTrip());
   }
 
@@ -296,7 +297,7 @@ class BackseatDriver implements Game {
       parcels: PARCELS,
       near: id === null && phase === 'drive' ? this.near() : null,
       map: seesMap ? {
-        w: W, h: H, squares: this.town.walls.map((_, i) => this.square(i)), car: xy(this.car), trail: over ? this.trail.map(xy) : null,
+        w: W, h: H, squares: this.town.walls.map((_, i) => this.square(i)), car: xy(this.car), facing: this.facing, trail: over ? this.trail.map(xy) : null,
       } : null,
       result: over ? { home: this.home, gained: this.gained } : null,
     };
