@@ -46,9 +46,9 @@ Nine games by parallel subagents, one folder each. The list is in SPEC.md sectio
 - [ ] Same Second
 - [ ] Fence Sitters
 - [ ] Blind Bidders
-- [ ] Letter Salvage
+- [ ] Podupu Kathalu
 - [ ] Night Shift
-- [ ] Loose Lips
-- [ ] Tug of Rhythm
+- [ ] Raju Rani Donga Police
+- [ ] Kabaddi
 - [ ] Backseat Driver
-- [ ] Closing Argument
+- [ ] Cinema Charades

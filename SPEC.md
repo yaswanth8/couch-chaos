@@ -151,9 +151,11 @@ A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`
 | Same Second | Cooperative timing: tap together without speaking |
 | Fence Sitters | Predict how the room will split, then vote |
 | Blind Bidders | Sealed-bid auction with private values |
-| Letter Salvage | Build words from one shared, shrinking letter pool |
+| Podupu Kathalu | Telugu riddles: buzz early for more points, or wait for another clue and earn less |
 | Night Shift | Memory: what changed in the room while the lights were out |
-| Loose Lips | Deduction: each phone holds one clue, solve by talking |
-| Tug of Rhythm | Team rhythm tug-of-war |
+| Raju Rani Donga Police | Hidden roles: the Police must name the Donga while everyone acts innocent |
+| Kabaddi | Push your luck: hold your breath button to raid for longer, or get caught and lose it all |
 | Backseat Driver | One sees the map, the others each control one direction |
-| Closing Argument | Write a case for an absurd verdict, the jury votes |
+| Cinema Charades | Acting: mime a Telugu or Hindi movie title, guesses come in on phones |
+
+Telugu words appear in English letters with Telugu script beside them, plus the meaning, so everyone can play. Yaswanth checks the riddles and movie titles before they ship. The Telugu font must be bundled, because the pack works offline.
