@@ -22,7 +22,7 @@ export const SONGS: Record<string, Song> = {
   twinkle: { beat: 500, hide: 8, words: [['Twinkle', 0], ['twinkle', 2], ['little', 4], ['star,', 6], ['how', 8], ['I', 9], ['wonder', 10], ['what', 12], ['you', 13], ['are', 14]] },
   row: { beat: 620, hide: 7.6, words: [['Row,', 0], ['row,', 1], ['row', 2], ['your', 2.67], ['boat', 3], ['gently', 4], ['down', 5], ['the', 5.67], ['stream.', 6], ['Merrily,', 8], ['merrily,', 9], ['merrily,', 10], ['merrily,', 11], ['life', 12], ['is', 12.67], ['but', 13], ['a', 13.67], ['dream', 14]] },
   london: { beat: 310, hide: 16, words: [['London', 0], ['Bridge', 2], ['is', 3], ['falling', 4], ['down,', 6], ['falling', 8], ['down,', 10], ['falling', 12], ['down.', 14], ['London', 16], ['Bridge', 18], ['is', 19], ['falling', 20], ['down,', 22], ['my', 24], ['fair', 26], ['lady', 28]] },
-  jingle: { beat: 520, hide: 8, words: [['Jingle', 0], ['bells,', 2], ['jingle', 4], ['bells,', 6], ['jingle', 8], ['all', 10], ['the', 11.5], ['way', 12]] },
+  jingle: { beat: 560, hide: 8, words: [['Jingle', 0], ['bells,', 2], ['jingle', 4], ['bells,', 6], ['jingle', 8], ['all', 10], ['the', 11.5], ['way', 12]] },
   johny: { beat: 300, hide: 16, words: [['Johny', 0], ['Johny,', 2], ['yes', 4], ['papa.', 6], ['Eating', 8], ['sugar?', 10], ['No', 12], ['papa.', 14], ['Telling', 16], ['lies?', 18], ['No', 20], ['papa.', 22], ['Open', 24], ['your', 25], ['mouth.', 26], ['Ha', 28]] },
 };
 
@@ -40,12 +40,12 @@ export function makeScene(kind: Kind, id: string, rng: Rng): Scene {
       return { kind, n, pace, hide: (n - whole(rng, 4, 5) + 1) * pace };
     }
     case 'lift': {
-      const n = whole(rng, 7, 10), pace = whole(rng, 800, 1150);
+      const n = whole(rng, 7, 10), pace = whole(rng, 880, 1150);
       return { kind, n, pace, hide: Math.round((n - whole(rng, 3, 4) + 0.7) * pace) };
     }
     case 'feels': return { kind, n: whole(rng, 5, 12), pace: 1000, hide: 500 };
     case 'silence': return { kind, n: 0, pace: 0, hide: 900 };
-    case 'sneeze': { const pace = whole(rng, 1300, 1900); return { kind, n: 3, pace, hide: Math.round(pace * 2.75) }; }
+    case 'sneeze': { const pace = whole(rng, 1650, 2200); return { kind, n: 3, pace, hide: Math.round(pace * 2.75) }; }
     case 'whistles': { const pace = whole(rng, 3000, 4400); return { kind, n: 3, pace, hide: FIRST_WHISTLE + pace + 1000 }; }
     case 'song': {
       const song = id.replace('song-', ''), s = SONGS[song];

@@ -1,0 +1,50 @@
+[data-game='same-second'] { --wall: #7fd8be; --fg: #0d3b36; --key: #0d3b36; --on-key: #fffaf0; --panel: #aee9d8; }
+
+/* TV: the picture and the eye */
+.ss-stage { gap: 1.5rem; padding-top: 2.4rem; }
+.ss-line { font-size: 3.2rem; font-weight: 700; line-height: 1.15; max-width: 27em; min-height: 2.3em; display: grid; place-items: center; text-wrap: balance; }
+.ss-picture { position: relative; width: 69rem; height: 29rem; border-radius: 3rem; overflow: hidden; flex: none; }
+.ss-picture svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ss-big { font-family: Bagel, Familjen, sans-serif; }
+.ss-stage > .ss-tap { font-size: 4.4rem; }
+.ss-quiet { font-size: 1.9rem; font-weight: 700; line-height: 2.4rem; margin-top: auto; }
+.ss-lyrics { position: absolute; inset: 0; padding: 0 5rem; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .5rem .9rem; font-family: Bagel, sans-serif; font-size: 4.6rem; line-height: 1.1; color: #0d3b36; }
+.ss-lyrics span { padding: 0 .8rem; border-radius: 1rem; }
+.ss-lyrics .last { box-shadow: inset 0 -.55rem #d92d56; }
+.ss-lyrics .now { background: #0d3b36; color: #fffaf0; }
+
+/* TV: everyone at their moment */
+.ss-timeline { position: relative; width: 90rem; height: 32rem; margin: auto 0; flex: none; }
+.ss-timeline svg:first-child { width: 100%; height: 100%; }
+.ss-timeline > svg { position: absolute; inset: 0; overflow: visible; }
+.ss-axis { stroke: var(--fg); stroke-width: .5; stroke-linecap: round; }
+.ss-stalk { animation: ss-in .15s both; }
+.ss-stalk path { fill: none; stroke: var(--fg); stroke-width: .3; stroke-linejoin: round; }
+.ss-stalk circle { fill: var(--fg); }
+.ss-middle { stroke: #b41c43; stroke-width: 1; stroke-linecap: round; animation: ss-in .2s 2.6s both; }
+.ss-really { stroke: var(--fg); stroke-width: .3; stroke-dasharray: .7 .5; animation: ss-in .2s 3.2s both; }
+.ss-tapper { position: absolute; top: 0; width: 9.6rem; margin-left: -4.8rem; display: grid; justify-items: center; animation: ss-drop .4s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ss-tapper em { font-style: normal; font-family: Bagel, sans-serif; font-size: 2.6rem; line-height: 1.2; animation: ss-in .25s 2.9s both; }
+.ss-tapper .cushion-name { font-size: 1.35rem; }
+.ss-sweep { position: absolute; top: 14rem; left: 0; width: .5rem; height: 10rem; border-radius: 1rem; background: #b41c43; animation: ss-sweep 2.4s linear both, ss-out .2s 2.4s forwards; }
+.ss-mark, .ss-truth { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 1.8rem; }
+.ss-mark { top: 25rem; background: #b41c43; color: #fffaf0; border-radius: 999px; padding: .1rem 1.4rem; animation: ss-in .2s 2.6s both; }
+.ss-truth { top: 29rem; font-weight: 700; animation: ss-in .2s 3.2s both; }
+.ss-missed { font-weight: 700; }
+@keyframes ss-in { from { opacity: 0; } }
+@keyframes ss-out { to { opacity: 0; } }
+@keyframes ss-sweep { from { transform: translateX(0); } to { transform: translateX(89.5rem); } }
+@keyframes ss-drop { from { opacity: 0; transform: translateY(-5rem); } }
+
+/* Phone: one giant cushion */
+.ss-play { text-align: center; overflow: hidden; touch-action: none; }
+.ss-order { font-size: 1.5rem; font-weight: 700; line-height: 1.2; min-height: 2.4em; display: grid; place-items: center; text-wrap: balance; }
+.ss-button { position: relative; flex: 1; min-height: 0; width: 100%; touch-action: none; transition: transform .1s; }
+.ss-button svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ss-button path { fill: var(--key); stroke: var(--key); stroke-width: 8; stroke-linejoin: round; }
+.ss-button span { position: relative; font-family: Bagel, sans-serif; font-size: 5rem; color: var(--on-key); }
+.ss-button:disabled path { fill: var(--panel); stroke: var(--panel); }
+.ss-button:disabled span { color: var(--fg); font-size: 3.4rem; }
+.ss-button.down { transform: scale(.94, .9); }
+.ss-hint { min-height: 1.4em; }
+.center > .ss-score { font-size: 5.5rem; }
