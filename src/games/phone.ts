@@ -4,6 +4,7 @@ import { LowInkPhone } from './low-ink/phone.tsx';
 import { QuickHandsPhone } from './quick-hands/phone.tsx';
 import { FenceSittersPhone } from './fence-sitters/phone.tsx';
 import { BlindBiddersPhone } from './blind-bidders/phone.tsx';
+import { NightShiftPhone } from './night-shift/phone.tsx';
 
 export const phoneScreens: Record<string, PhoneScreen> = {
   'straight-face': StraightFacePhone,
@@ -11,4 +12,5 @@ export const phoneScreens: Record<string, PhoneScreen> = {
   'quick-hands': QuickHandsPhone,
   'fence-sitters': FenceSittersPhone,
   'blind-bidders': BlindBiddersPhone,
+  'night-shift': NightShiftPhone,
 };

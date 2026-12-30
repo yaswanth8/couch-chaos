@@ -4,6 +4,7 @@ import { lowInkBot } from './low-ink/bot.ts';
 import { quickHandsBot } from './quick-hands/bot.ts';
 import { fenceSittersBot } from './fence-sitters/bot.ts';
 import { blindBiddersBot } from './blind-bidders/bot.ts';
+import { nightShiftBot } from './night-shift/bot.ts';
 
 export const bots: Record<string, Bot> = {
   'straight-face': straightFaceBot,
@@ -11,4 +12,5 @@ export const bots: Record<string, Bot> = {
   'quick-hands': quickHandsBot,
   'fence-sitters': fenceSittersBot,
   'blind-bidders': blindBiddersBot,
+  'night-shift': nightShiftBot,
 };
