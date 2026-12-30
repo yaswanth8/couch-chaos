@@ -1,0 +1,32 @@
+{
+  "name": "couch-chaos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A party game pack: one laptop, one TV, 3 to 8 phones.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "tsx src/server/main.ts",
+    "bots": "tsx scripts/bots.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "tsx tests/browser/run.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
+    "@fontsource/bagel-fat-one": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "preact": "^11.3.0",
+    "qrcode": "^1.5.4",
+    "tsx": "^4.23.18",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2"
+  }
+}
