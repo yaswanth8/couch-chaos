@@ -3,10 +3,12 @@ import { StraightFaceTv } from './straight-face/tv.tsx';
 import { LowInkTv } from './low-ink/tv.tsx';
 import { QuickHandsTv } from './quick-hands/tv.tsx';
 import { FenceSittersTv } from './fence-sitters/tv.tsx';
+import { BlindBiddersTv } from './blind-bidders/tv.tsx';
 
 export const tvScreens: Record<string, TvScreen> = {
   'straight-face': StraightFaceTv,
   'low-ink': LowInkTv,
   'quick-hands': QuickHandsTv,
   'fence-sitters': FenceSittersTv,
+  'blind-bidders': BlindBiddersTv,
 };

@@ -3,10 +3,12 @@ import { straightFace } from './straight-face/server.ts';
 import { lowInk } from './low-ink/server.ts';
 import { quickHands } from './quick-hands/server.ts';
 import { fenceSitters } from './fence-sitters/server.ts';
+import { blindBidders } from './blind-bidders/server.ts';
 
 export const games: GameModule[] = [
   straightFace,
   lowInk,
   quickHands,
   fenceSitters,
+  blindBidders,
 ];
