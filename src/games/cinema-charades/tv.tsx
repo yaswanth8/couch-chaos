@@ -41,7 +41,7 @@ export const CinemaCharadesTv: TvScreen = ({ s, conn }) => {
         </svg>
         {v.phase === 'up' && actor && (
           <div class="cc-next">
-            <Cushion p={actor} size="15rem" faded={false} />
+            <Cushion p={actor} size="12rem" faded={false} />
             <h1>{actor.name}, you’re up</h1>
             <p class="lead">Your film is on your phone. Everyone else, get ready to type.</p>
           </div>
@@ -99,7 +99,7 @@ function Leader({ s, conn }: { s: RoomState; conn: Connection }) {
         <path class="cc-cross" d="M100 0V200M0 100H200" />
         <circle class="cc-ring" cx="100" cy="100" r="94" /><circle class="cc-ring" cx="100" cy="100" r="76" />
         <circle class="cc-hub" cx="100" cy="100" r="56" />
-        <text x="100" y="104" text-anchor="middle" dominant-baseline="central">{left}</text>
+        <text x="100" y="98" text-anchor="middle" dominant-baseline="central">{left}</text>
       </svg>
     </div>
   );

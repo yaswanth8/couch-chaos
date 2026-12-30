@@ -9,6 +9,9 @@ import './style.css';
 
 const words = (n: number) => `${n} ${n === 1 ? 'word' : 'words'}`;
 
+/** Letters in the longest word. The title is sized so that it never breaks inside a word. */
+const longest = (title: string) => Math.max(...title.split(' ').map((w) => w.length));
+
 export const CinemaCharadesPhone: PhoneScreen = ({ s, me, act, conn }) => {
   const v = s.view as CinemaCharadesView;
   const actor = who(s, v.actor)?.name ?? 'They';
@@ -35,7 +38,7 @@ export const CinemaCharadesPhone: PhoneScreen = ({ s, me, act, conn }) => {
       <main class="cc-actor">
         <p>{v.phase === 'up' ? 'You’re up. Stand where everyone can see you.' : 'Act it out. No words, no sounds.'}</p>
         <div class="cc-slip">
-          <h1>{f.title}</h1>
+          <h1 style={{ '--longest': longest(f.title) } as any}>{f.title}</h1>
           <p class="cc-script" lang={f.lang}>{f.script}</p>
           {f.meaning && <p>It means: {f.meaning}</p>}
           <p>{LANGUAGE[f.lang]}, {f.year}</p>
@@ -88,8 +91,10 @@ function Guess({ s, v, actor, act, conn }: {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" /></svg>
         </button>}
       </div>
-      <p class={`cc-say ${wait > 0 ? 'cc-no' : ''}`} role="status">
-        {wait > 0 ? `Not that one. Wait ${wait}.` : v.phase === 'up' ? `${actor} is getting up to act` : `${actor} is acting: ${LANGUAGE[v.lang]}, ${words(v.words)}`}
+      <p class={`cc-say ${wait > 0 ? 'cc-no' : ''}`}>
+        <span role="status">{wait > 0 ? `Not that one. Wait ${wait}.` : v.phase === 'up' ? `${actor} is getting up to act` : `${actor} is acting: ${LANGUAGE[v.lang]}, ${words(v.words)}`}</span>
+        {/* The keyboard covers the clock below. */}
+        {v.phase === 'act' && <b aria-hidden="true">{Math.max(0, Math.ceil(remaining / 1000))}s</b>}
       </p>
       {found.length > 0 ? (
         <ul class="cc-found">
@@ -100,7 +105,7 @@ function Guess({ s, v, actor, act, conn }: {
                 {/* Keeps the keyboard open after a wrong guess. */}
                 <button class={no ? 'cc-tried' : ''} disabled={closed || no} onPointerDown={(e) => e.preventDefault()}
                   onClick={() => { buzz(15); setSending(true); void act({ k: 'guess', film: f.id }).then(() => setSending(false)); }}>
-                  <b>{f.title}</b>{no ? <span>Not it</span> : <span class="cc-script" lang={f.lang}>{f.script}</span>}
+                  <b>{f.title}</b>{no ? <span>Not it</span> : f.title.length < 22 && <span class="cc-script" lang={f.lang}>{f.script}</span>}
                 </button>
               </li>
             );
