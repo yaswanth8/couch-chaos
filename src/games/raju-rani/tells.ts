@@ -93,9 +93,19 @@ export function allTells(s: Scene): Tell[] {
   return out;
 }
 
-/** Two or three tells. Even taken together they leave at least two suspects. */
+/** Two or three tells where possible. Even taken together they leave at least two suspects. */
 export function chooseTells(s: Scene, rng: Rng): Tell[] {
-  const pool = shuffle(rng, allTells(s));
+  const all = allTells(s);
+  let best: Tell[] = [];
+  // A very narrow first tell can leave no room for a second, so try a few orders.
+  for (let i = 0; i < 8 && best.length < 2; i++) {
+    const got = pickFrom(s, shuffle(rng, all));
+    if (got.length > best.length) best = got;
+  }
+  return best;
+}
+
+function pickFrom(s: Scene, pool: Tell[]): Tell[] {
   const picked: Tell[] = [];
   let left = s.suspects;
   if (s.suspects.length === 2) return pool.slice(0, 1);

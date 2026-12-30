@@ -119,7 +119,9 @@ class RajuRani implements Game {
     const police = shuffle(rng, row.filter((id) => counts.get(id)!.police === least))[0];
     // Only nearly even. If it were exact, the last rounds could be worked out by counting.
     const rest = row.filter((id) => id !== police);
-    const low = Math.min(...rest.map((id) => counts.get(id)!.donga));
+    const had = (ids: string[]) => Math.min(...ids.map((id) => counts.get(id)!.donga));
+    // The Police counts too, or the rest could get two turns ahead of them.
+    const low = Math.max(had(row), had(rest) - 1);
     const hat = rest.flatMap((id) => { const n = counts.get(id)!.donga - low; return n === 0 ? [id, id] : n === 1 ? [id] : []; });
     const donga = shuffle(rng, hat)[0];
     this.turns.police.set(police, least + 1);

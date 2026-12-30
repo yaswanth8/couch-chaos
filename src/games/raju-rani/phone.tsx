@@ -18,13 +18,13 @@ export const RajuRaniPhone: PhoneScreen = ({ s, me, act, conn }) => {
       <main class={`rr-hand ${mine.role && suspect ? '' : 'rr-solo'}`}>
         <button class="rr-unfold" disabled={!!mine.role} aria-label={mine.role ? undefined : 'Unfold your chit'}
           onClick={() => { buzz(15); void act({ k: 'open' }); }}>
-          <Chit role={mine.role} cover="Tap to unfold" tone={mine.role === 'donga' ? 'donga' : undefined} />
+          {/* The same paper for everyone: a red one would show across the room. */}
+          <Chit role={mine.role} cover="Tap to unfold" />
         </button>
         {!mine.role ? <p class="rr-say">{suspect ? 'Don’t let anyone see it.' : 'Yours isn’t a secret.'}</p>
           : suspect ? (
             <>
-              <p class="rr-say">{mine.claim ? `You’re saying ${ROLES[mine.claim].name}. You can still change it.`
-                : mine.role === 'donga' ? 'You’re the thief. Who will you say you are?' : 'Who will you say you are?'}</p>
+              <p class="rr-say">{mine.claim ? `You’re saying ${ROLES[mine.claim].name}. You can still change it.` : 'Who will you say you are?'}</p>
               <div class="rr-pot">
                 {v.pot.map((k) => (
                   <button key={k} class={mine.claim === k ? 'on' : ''} aria-pressed={mine.claim === k}

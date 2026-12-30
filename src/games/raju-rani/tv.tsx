@@ -13,9 +13,9 @@ export const RajuRaniTv: TvScreen = ({ s, conn }) => {
   // The thief's chit opens last.
   const secret = v.row.filter((x) => x.suspect && x.id !== e?.donga).map((x) => x.id);
   const wait = (id: string) => (!e || !v.row.find((x) => x.id === id)?.suspect ? 0 : id === e.donga ? 1.5 : 0.2 + secret.indexOf(id) * 0.12);
-  const size = `${Math.min(17, 90 / v.row.length)}rem`;
+  const size = `${Math.min(17, (92 - v.row.length) / v.row.length)}rem`;
   return (
-    <main class={`stage rr-table rr-${v.phase}`}>
+    <main class="stage rr-table">
       {!e && <h1><span>Stolen:</span> {v.theft.what}</h1>}
       {e && (
         <header>
@@ -39,7 +39,8 @@ export const RajuRaniTv: TvScreen = ({ s, conn }) => {
                 {v.picked.includes(x.id) && <Picked />}
               </span>
               <Chit role={x.role} wait={wait(x.id)} tone={x.role === 'donga' ? 'donga' : undefined} />
-              {e && <span class="rr-points rr-late">{plus(e.gained[x.id] ?? 0)}</span>}
+              {e && <span class="rr-points rr-late">{plus(e.gained[x.id] ?? 0)}
+                <small>{e.bets[x.id] === e.donga && x.id !== e.donga ? 'with a right bet' : ''}</small></span>}
             </li>
           );
         })}
