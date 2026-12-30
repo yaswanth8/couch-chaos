@@ -76,19 +76,19 @@ export function allTells(s: Scene): Tell[] {
 
   const seat = (id: string) => s.row.indexOf(id);
   const beside = (a: string, b: string) => Math.abs(seat(a) - seat(b)) === 1;
-  add('police', 'On this screen, the Donga is right next to the Police.', (id) => beside(id, s.police));
-  add('police', 'On this screen, the Donga is not next to the Police.', (id) => !beside(id, s.police));
+  add('police', 'On the TV, the Donga is right next to the Police.', (id) => beside(id, s.police));
+  add('police', 'On the TV, the Donga is not next to the Police.', (id) => !beside(id, s.police));
   if (s.raju) {
-    add('raju', 'On this screen, the Donga is right next to Raju.', (id) => beside(id, s.raju!));
-    add('raju', 'On this screen, the Donga is not next to Raju.', (id) => !beside(id, s.raju!));
+    add('raju', 'On the TV, the Donga is right next to Raju.', (id) => beside(id, s.raju!));
+    add('raju', 'On the TV, the Donga is not next to Raju.', (id) => !beside(id, s.raju!));
   }
   const half = Math.ceil(s.row.length / 2);
-  add('side', `On this screen, the Donga is one of the first ${COUNT[half]} from the left.`, (id) => seat(id) < half);
-  add('side', `On this screen, the Donga is one of the first ${COUNT[half]} from the right.`, (id) => seat(id) >= s.row.length - half);
+  add('side', `On the TV, the Donga is one of the first ${COUNT[half]} from the left.`, (id) => seat(id) < half);
+  add('side', `On the TV, the Donga is one of the first ${COUNT[half]} from the right.`, (id) => seat(id) >= s.row.length - half);
   if (s.rani && s.rani !== s.donga && beside(s.rani, s.donga)) {
     // Nobody knows who Rani is, so it could be anyone with a suspect beside them. Rani herself must be left with two.
     const near = s.suspects.filter((id) => beside(id, s.rani!));
-    if (near.length >= 2) add('rani', 'On this screen, the Donga is right next to the real Rani.', (id) => s.suspects.some((o) => o !== id && beside(o, id)));
+    if (near.length >= 2) add('rani', 'On the TV, the Donga is right next to the real Rani.', (id) => s.suspects.some((o) => o !== id && beside(o, id)));
   }
   return out;
 }
