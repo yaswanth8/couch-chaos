@@ -5,10 +5,10 @@ const at = (deg: number, r: number) => {
   return [r * Math.sin(a), -r * Math.cos(a)].map((x) => Math.round(x * 100) / 100);
 };
 /** The grid of dots the lines are drawn around. */
-const DOTS = [0, 1, 2, 3].flatMap((ring) => (ring ? turn(8, ring % 2 ? 0 : 22.5).map((d) => at(d, ring * 27)) : [[0, 0]]));
+const DOTS = [0, 1, 2, 3].flatMap((ring) => (ring ? turn(8, ring % 2 ? 0 : 22.5).map((d) => at(d, ring * 29)) : [[0, 0]]));
 
 const PETAL = 'M0 -20C-15 -32 -15 -50 0 -64C15 -50 15 -32 0 -20Z';
-const LOOP = 'M0 -58C-22 -66 -20 -92 0 -92C20 -92 22 -66 0 -58Z';
+const LOOP = 'M0 -44C-24 -60 -22 -94 0 -94C22 -94 24 -60 0 -44Z';
 const LEAF = 'M0 -92C-9 -104 -7 -114 0 -122C7 -114 9 -104 0 -92Z';
 
 export function Muggu({ step, full }: { step: number; full: boolean }) {

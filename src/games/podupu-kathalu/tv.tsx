@@ -1,7 +1,7 @@
 import { Crew, Cushion, plus, Timer, who, type TvScreen } from '../../client/ui.tsx';
 import { Muggu } from './muggu.tsx';
 import type { PodupuKathaluView } from './server.ts';
-import { size } from './size.ts';
+import { Telugu } from './telugu.tsx';
 import './style.css';
 
 export const PodupuKathaluTv: TvScreen = ({ s, conn }) => {
@@ -13,7 +13,7 @@ export const PodupuKathaluTv: TvScreen = ({ s, conn }) => {
     <main class="pk-tv">
       <div class="pk-left">
         <div class="pk-ask">
-          <p class={`pk-te ${size(v.te)}`} lang="te">{v.te}</p>
+          <Telugu te={v.te} />
           <p class="pk-tl">{v.tl}</p>
           <p class="pk-en">{v.en}</p>
         </div>
@@ -45,12 +45,12 @@ export const PodupuKathaluTv: TvScreen = ({ s, conn }) => {
             </li>
           ))}
         </ul>
-        {!open && <Timer s={s} conn={conn} />}
       </div>
       <div class="pk-right">
         <div class="pk-floor">
           <Muggu step={v.clues.length} full={open} />
           {!open && <p class="pk-worth" key={v.worth}><b>{v.worth}</b> if you’re right now</p>}
+          {!open && <Timer s={s} conn={conn} />}
         </div>
         <Crew s={s} ids={ids} done={open ? [] : v.answered} size="4.6rem">
           {(p) => (open && v.gained?.[p.id] ? <b class="pk-got">{plus(v.gained[p.id])}</b> : null)}

@@ -1,6 +1,6 @@
 import { buzz, plus, Timer, type PhoneScreen } from '../../client/ui.tsx';
 import type { PodupuKathaluView } from './server.ts';
-import { size } from './size.ts';
+import { Telugu } from './telugu.tsx';
 import './style.css';
 
 export const PodupuKathaluPhone: PhoneScreen = ({ s, me, act, conn }) => {
@@ -26,7 +26,8 @@ export const PodupuKathaluPhone: PhoneScreen = ({ s, me, act, conn }) => {
   return (
     <main class="pk-play">
       <div class="pk-ask">
-        <p class={`pk-te ${size(v.te)}`} lang="te">{v.te}</p>
+        <Telugu te={v.te} />
+        <p class="pk-tl">{v.tl}</p>
         <p class="pk-en">{v.en}</p>
         {latest && <p class="pk-clue" key={v.clues.length}><b>Clue {v.clues.length + 1}</b> {latest}</p>}
       </div>
