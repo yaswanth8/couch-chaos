@@ -144,7 +144,7 @@ A game is one folder, `src/games/<id>/`, with `server.ts`, `phone.tsx`, `tv.tsx`
 
 `npm run test:browser` plays all three games in real Chromium with a TV and 8 phone-sized pages.
 
-## 12. Proposed next nine (not started, for approval after the playtest)
+## 12. The next nine (list agreed, not started, waiting for the playtest)
 
 | Working name | Distinct mechanic |
 |---|---|

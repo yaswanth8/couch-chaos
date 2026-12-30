@@ -24,7 +24,7 @@ export async function bundleClient(): Promise<Assets> {
     absWorkingDir: root,
     entryPoints: { tv: 'src/client/tv.tsx', phone: 'src/client/phone.tsx' },
     bundle: true, minify: true, write: false, outdir: 'dist',
-    target: ['es2019', 'safari13'], jsx: 'automatic', jsxImportSource: 'preact',
+    target: 'es2019', jsx: 'automatic', jsxImportSource: 'preact',
     loader: { '.woff2': 'file' }, assetNames: 'fonts/[name]-[hash]', publicPath: '/', logLevel: 'error',
   });
   const assets: Assets = new Map();

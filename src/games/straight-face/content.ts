@@ -22,7 +22,7 @@ const numbers: [string, number][] = [
   ['The longest professional tennis match lasted {} minutes.', 665],
   ['The longest professional tennis match took {} games.', 183],
   ['Astronaut Alan Shepard hit {} golf balls on the Moon.', 2],
-  ['{} people have walked on the Moon between 1969 and 1972.', 12],
+  ['{} people walked on the Moon between 1969 and 1972.', 12],
   ['On average, the Moon is about {} miles away.', 238900],
   ['Sunlight takes about {} seconds to reach Earth.', 499],
   ['About {} Earths would fit inside the Sun.', 1300000],

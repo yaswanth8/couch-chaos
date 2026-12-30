@@ -147,7 +147,9 @@ class StraightFace implements Game {
     const phase = this.ctx.phaseName();
     if (phase === 'dial' && this.queue.every((t) => t.choice !== null || !this.ctx.present(t.teller))) this.ctx.hurry(800);
     if (phase === 'call') {
-      const waiting = [...this.callers].filter((p) => this.ctx.present(p) && !this.calls.has(p));
+      // Someone who joined late may still be on their dial. Don't make the room wait for them.
+      const busy = new Set(this.queue.filter((t) => t.choice === null).map((t) => t.teller));
+      const waiting = [...this.callers].filter((p) => this.ctx.present(p) && !this.calls.has(p) && !busy.has(p));
       // A moment to change your mind, or for the teller to crack.
       if (!waiting.length && this.calls.size) this.ctx.hurry(2500);
     }
