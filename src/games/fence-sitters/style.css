@@ -1,0 +1,60 @@
+[data-game='fence-sitters'] { --wall: #2f7d4f; --fg: #fffaf0; --key: #ffd43b; --on-key: #2b1230; --panel: #1d5535; }
+
+.fs-fence { display: block; }
+.fs-picket, .fs-plank { fill: #fffaf0; }
+.fs-rail { stroke: #c9d6bd; stroke-width: 1.2; }
+
+/* --- TV: one stage, 100rem wide. The fence shortens and grows, and the cushions jump down. --- */
+html.tv .fs-stage { position: relative; width: 100rem; height: 56.25rem; padding: 0; margin: auto; text-align: center; overflow: hidden; }
+html.tv .fs-stage > h1 { position: absolute; left: 6rem; right: 6rem; top: 2rem; height: 11rem; display: grid; place-content: center; font-size: 4.9rem; }
+html.tv .fs-down > h1 { top: 1.4rem; height: 6.6rem; font-size: 3rem; }
+html.tv .fs-signs > .fs-sign { position: absolute; top: 14.2rem; width: 38rem; height: 9.6rem; padding: 1rem 2rem; background: var(--paper); color: var(--ink); border-radius: 1.6rem; display: flex; align-items: center; justify-content: center; gap: 2rem; font-family: Bagel, sans-serif; font-size: 3.4rem; line-height: 1.05; transition: top .5s, height .5s; }
+html.tv .fs-sign b { font-weight: 400; text-wrap: balance; }
+html.tv .fs-sign:first-child { left: 7rem; }
+html.tv .fs-sign:last-child { right: 7rem; }
+html.tv .fs-sign.on { background: var(--key); }
+html.tv .fs-down .fs-sign { top: 8.4rem; height: 9rem; width: 33rem; font-size: 2.6rem; }
+html.tv .fs-down .fs-sign:first-child { left: 4rem; }
+html.tv .fs-down .fs-sign:last-child { right: 4rem; }
+html.tv .fs-sign output { font-size: 7.5rem; line-height: .8; animation: fs-pop .4s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes fs-pop { from { transform: scale(0); } }
+
+html.tv .fs-stage > .fs-fence { position: absolute; left: 0; top: 37.2rem; width: 100rem; height: 13rem; transform-origin: 50% 100%; clip-path: inset(0); transition: transform .5s, clip-path .5s; }
+html.tv .fs-down > .fs-fence { transform: scale(1.75); clip-path: inset(0 44rem); }
+html.tv .fs-grass { position: absolute; left: -10rem; right: -10rem; bottom: 0; height: 8.4rem; background: #1f5f3a; }
+html.tv .fs-grass::before { content: ''; position: absolute; left: 0; right: 0; bottom: 99%; height: 1.6rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath fill='%231f5f3a' d='M0 16L4 5L8 12L13 1L17 12L23 6L27 13L33 3L37 12L42 7L46 13L52 2L56 12L60 8V16Z'/%3E%3C/svg%3E") repeat-x left bottom / 6rem 1.6rem; }
+
+html.tv .fs-one { position: absolute; width: 11rem; margin-left: -5.5rem; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+html.tv .fs-one .cushion { transition: width .5s var(--late); }
+html.tv .fs-name { font-weight: 700; font-size: 1.45rem; white-space: nowrap; color: var(--ink); margin-top: .75rem; transition: color .2s var(--late); }
+html.tv .fs-down .fs-name { color: var(--fg); margin-top: .1rem; }
+/* Sideways at a steady pace, up and then down: a hop. */
+html.tv .fs-down .fs-one { transition: left .9s linear var(--late), top .9s cubic-bezier(.35, -1.1, .75, 1) var(--late); }
+html.tv .fs-said { font-size: 1.35rem; white-space: nowrap; }
+html.tv .fs-said b { color: var(--key); font-family: Bagel, sans-serif; font-weight: 400; font-size: 1.7rem; }
+html.tv .fs-stuck { z-index: 1; }
+html.tv .fs-stage .tick { left: .8rem; }
+html.tv .fs-stage > .timer { position: absolute; left: 20rem; width: 60rem; top: 49.2rem; }
+html.tv .fs-line { position: absolute; left: 4rem; right: 4rem; top: 49.4rem; font-size: 2rem; font-weight: 700; }
+
+/* --- phone --- */
+html.phone .fs-pick, html.phone .fs-guess { text-align: center; overflow: hidden; gap: .9rem; }
+html.phone .fs-pick > h1, html.phone .fs-guess > h1 { font-size: 1.75rem; line-height: 1.1; }
+html.phone .fs-guess em { font-style: normal; color: var(--key); }
+html.phone .fs-sides { flex: 1; min-height: 9rem; display: flex; gap: .5rem; align-items: stretch; }
+html.phone .fs-sides > .fs-fence { width: 1.6rem; flex: none; align-self: stretch; height: auto; }
+html.phone .fs-side { flex: 1 1 0; min-width: 0; background: var(--paper); color: var(--ink); border-radius: 1.3rem; padding: .8rem .5rem; font-family: Bagel, sans-serif; font-size: 1.6rem; line-height: 1.1; position: relative; text-wrap: balance; }
+html.phone .fs-side.on { background: var(--key); }
+html.phone .fs-check { position: absolute; width: 2.2rem; left: 50%; margin-left: -1.1rem; bottom: 1rem; }
+.fs-check circle { fill: var(--ink); }
+.fs-check path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+html.phone .fs-split { display: grid; grid-template-columns: 1fr 2.4rem 1fr; gap: .5rem; align-items: end; height: 4rem; flex: none; border-bottom: .3rem solid var(--panel); }
+html.phone .fs-split > span { display: flex; flex-wrap: wrap-reverse; gap: .25rem; align-content: flex-start; }
+html.phone .fs-split > span:first-child { justify-content: flex-end; }
+html.phone .fs-split .fs-fence { height: 3.7rem; width: 100%; }
+html.phone .fs-pip { width: 1.5rem; height: 1.5rem; border-radius: .45rem; background: var(--paper); }
+html.phone .fs-split > span:first-child .fs-pip { background: var(--key); }
+html.phone .fs-numbers { flex: 1; min-height: 9rem; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: .6rem; }
+html.phone .fs-numbers button { background: var(--paper); color: var(--ink); border-radius: 1.1rem; font-family: Bagel, sans-serif; font-size: 2rem; min-height: 44px; }
+html.phone .fs-numbers .on { background: var(--key); }
+html.phone main > .fs-got { font-size: 5rem; }
