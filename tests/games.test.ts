@@ -1,8 +1,5 @@
 /** Rules that belong to one game: secrets, scoring and content. */
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { test } from 'node:test';
 import { facts } from '../src/games/straight-face/content.ts';
 import { dialOptions, type StraightFaceView } from '../src/games/straight-face/server.ts';
@@ -12,6 +9,7 @@ import type { LowInkView } from '../src/games/low-ink/server.ts';
 import { dealCard, dealHand, isMatch, pickHolders, type Wave } from '../src/games/quick-hands/deal.ts';
 import type { QuickHandsView } from '../src/games/quick-hands/server.ts';
 import { makeRng } from '../src/shared/rng.ts';
+import { tenSessions } from './sessions.ts';
 import { World } from './sim.ts';
 
 async function withWorld(fn: (w: World) => Promise<void>, seed = 5) {
@@ -185,31 +183,5 @@ test('Quick Hands: first tap locks, tap time beats arrival order, and phones nev
   assert.equal(loser.me.points, 0, 'a wrong slap never goes below zero');
 }));
 
-for (const [id, pools, perPlay] of [['straight-face', ['straight-face'], 8], ['low-ink', ['low-ink-words'], 16]] as const) {
-  test(`${id}: 10 sessions with 8 players and a restart between each, no repeats`, async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'chaos-'));
-    try {
-      const seen = new Set<string>();
-      for (let night = 0; night < 10; night++) {
-        const w = await World.open({ seed: 1000 + night, dataDir: dir });
-        try {
-          await w.add(8 - w.state.players.length || 0);
-          if (night) for (const p of w.phones) if (p.conn.status !== 'open') await p.join();
-          const { history } = w.party.room;
-          const pick = history.mark.bind(history);
-          history.mark = (pool, ids) => {
-            if ((pools as readonly string[]).includes(pool)) for (const x of ids) {
-              assert.ok(!seen.has(x), `night ${night + 1} repeated ${x}`);
-              seen.add(x);
-            }
-            pick(pool, ids);
-          };
-          await w.startGame(id);
-          await w.finish();
-        } finally { await w.close(); }
-        rmSync(join(dir, 'room.json'));
-      }
-      assert.equal(seen.size, perPlay * 10);
-    } finally { rmSync(dir, { recursive: true, force: true }); }
-  });
-}
+tenSessions('straight-face', 'straight-face', 8);
+tenSessions('low-ink', 'low-ink-words', 16);

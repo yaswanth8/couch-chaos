@@ -9,6 +9,8 @@ export interface GameContext {
   players(): string[];
   /** Connected, or gone for less than the grace period. */
   present(id: string): boolean;
+  /** Connected right now, with no grace. For anything held down, such as a button. */
+  connected(id: string): boolean;
   /**
    * Start a phase. Actions made for an earlier phase are dropped from now on.
    * onEnd runs once, at the deadline or when endPhase is called.
